@@ -1,12 +1,12 @@
 # AIDLC learning kits
 
-一个仓库里放三套“AI Agent 开发”主题的学习资料。每套都有双语 PPTX、单文件 HTML 网页、可回放的 Demo 工作台，以及配套的 Demo 代码。三套资料共用一份幻灯片框架 `deckkit`，修改一次，所有 deck 都能用上。
+一个仓库里放三套“AI Agent 开发”主题的学习资料。每套资料是根目录下的一个独立文件夹，里面有幻灯片源码、Demo 代码和动手实验；双语 PPTX 和单文件 HTML 网页都是从源码构建出来的产物。三套资料共用一份幻灯片框架 `deckkit`，修改一次，所有 deck 都能用上。
 
-| Deck | 主题 | 目录 |
+| 资料 | 主题 | 目录 |
 |---|---|---|
-| Auto-routing LLMs | 如何为每个任务自动选择合适的模型，以 Microsoft Copilot 为例 | [decks/auto-routing](decks/auto-routing/README.md) |
-| Guardrails with Sandboxing | 用 Microsoft Execution Containers (MXC) 把 Agent 限制在安全范围内 | [decks/mxc](decks/mxc/README.md) |
-| Trust, but verify: evals for Copilot agents | 用 GitHub Copilot Evals 和 Vally 测试 Skill、自定义 Agent 和 MCP 工具 | [decks/evals](decks/evals/README.md) |
+| Auto-routing LLMs | 如何为每个任务自动选择合适的模型，以 Microsoft Copilot 为例 | [auto-routing/](auto-routing/README.md) |
+| Guardrails with Sandboxing | 用 Microsoft Execution Containers (MXC) 把 Agent 限制在安全范围内 | [mxc/](mxc/README.md) |
+| Trust, but verify: evals for Copilot agents | 用 GitHub Copilot Evals 和 Vally 测试 Skill、自定义 Agent 和 MCP 工具 | [evals/](evals/README.md) |
 
 ## 目录结构
 
@@ -20,11 +20,12 @@ AIDLC/
 │  ├─ deck_html.py          #   install()：单文件 HTML、讲者工具栏、备注浮层、快捷键、工作台外壳
 │  ├─ cli.py                #   每个 deck 的 build.py 都调用它
 │  └─ tests/                #   框架的通用测试
-├─ decks/<deck>/
-│  ├─ build.py              # 本 deck 的构建入口（几行配置）
+├─ auto-routing/ mxc/ evals/   # 每套资料一个文件夹，结构相同：
+│  ├─ build.py              # 本套资料的构建入口（几行配置）
 │  ├─ presentation/src/     # 幻灯片内容、文案翻译、Demo 工作台
 │  ├─ presentation/assets/  # 图片和 Demo 录制数据
 │  ├─ demo/                 # Demo 代码（各自独立的 npm 项目）
+│  ├─ labs/                 # 动手实验（mxc、evals）
 │  └─ dist/                 # 本 deck 的 PPTX 和讲者版 HTML（构建产物）
 ├─ docs/                    # GitHub Pages：导航页 + docs/<deck>/（构建产物）
 └─ .github/workflows/pages.yml
@@ -41,17 +42,17 @@ python build.py --deck evals --target html        # 只构建一个 deck 的网�
 python build.py --target test                     # deckkit 和每个 deck 的测试
 ```
 
-`--target` 可选 `all`、`presentation`（PPTX + HTML）、`pptx`、`html`、`demo`、`test`。也可以进入某个 deck 目录运行 `python build.py`，效果相同。
+`--target` 可选 `all`、`presentation`（PPTX + HTML）、`pptx`、`html`、`demo`、`test`。也可以进入某个资料目录（如 `evals/`）运行 `python build.py`，效果相同。
 
 产物位置：
 
-- PPTX：`decks/<deck>/dist/pptx/`（英文版和中文版）
-- 讲者版 HTML（含讲者备注和工作台快捷键）：`decks/<deck>/dist/html/index.html` 与 `index.zh.html`
+- PPTX：`<deck>/dist/pptx/`（英文版和中文版）
+- 讲者版 HTML（含讲者备注和工作台快捷键）：`<deck>/dist/html/index.html` 与 `index.zh.html`
 - GitHub Pages 公开版：`docs/index.html`（导航页）和 `docs/<deck>/`、`docs/<deck>/zh/`
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` 在每次推送到 `main` 时先运行全部测试，再生成 `docs/` 并部署；Pull Request 只运行测试和构建，不部署。每个 deck 的地址是 `<Pages 地址>/<deck>/`，第 1 页的二维码会自动指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+`.github/workflows/pages.yml` 在每次推送到 `main` 时先运行全部测试，再生成 `docs/` 并部署；Pull Request 只运行测试和构建，不部署。每个文件夹单独对应一个地址：`<Pages 地址>/<deck>/`（例如 `/evals/`），第 1 页的二维码会自动指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
 ## 共用框架 deckkit
 
@@ -76,4 +77,4 @@ tb(s, x, y, cx, 'Title', size=29.5, bold=True)   # tb()、rect()、header()、no
 
 ## 历史记录
 
-auto-routing 和 mxc 原本是独立仓库（github.com/huangyingting/auto-routing、github.com/huangyingting/mxc），它们的提交历史都已通过 `git subtree` 保留在 `decks/auto-routing/` 和 `decks/mxc/` 下。
+auto-routing 和 mxc 原本是独立仓库（github.com/huangyingting/auto-routing、github.com/huangyingting/mxc），它们的提交历史都已通过 `git subtree` 保留在 `auto-routing/` 和 `mxc/` 下（`git log --follow` 或 `git log -- mxc/` 可以查看）。

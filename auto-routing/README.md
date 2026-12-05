@@ -30,7 +30,7 @@ python -m pip install -r ../../requirements.txt
 python build.py --target all
 ```
 
-本目录是 AIDLC monorepo 的一部分（`decks/auto-routing/`），共用框架在 `packages/deckkit/`。也可以在仓库根目录运行 `python build.py --deck auto-routing`，或用根目录的 `run.bat` / `./run.sh` 构建全部内容。
+本目录是 AIDLC monorepo 的一部分（`auto-routing/`），共用框架在 `packages/deckkit/`。也可以在仓库根目录运行 `python build.py --deck auto-routing`，或用根目录的 `run.bat` / `./run.sh` 构建全部内容。
 
 单独构建与运行 Demo：
 

@@ -1,6 +1,6 @@
 """Install the shared PPTX framework into a deck's build_pptx module.
 
-Usage inside decks/<deck>/presentation/src/build_pptx.py::
+Usage inside <deck>/presentation/src/build_pptx.py::
 
     from deckkit import deck_pptx as kit
     kit.install(globals(), appear_groups={6: (5, range(2, 32, 5))})

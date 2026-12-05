@@ -1,7 +1,7 @@
 """Build command shared by every deck's build.py.
 
 Each deck runs ``python build.py --target all|presentation|pptx|html|demo|test`` from its
-own folder. Outputs: decks/<slug>/dist/{pptx,html}/ for presenters and docs/<slug>/ at the
+own folder. Outputs: <slug>/dist/{pptx,html}/ for presenters and docs/<slug>/ at the
 repository root for GitHub Pages.
 """
 from __future__ import annotations

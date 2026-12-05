@@ -5,7 +5,7 @@
     python build.py --deck evals --target html       # one deck, one target
     python build.py --target test                    # deckkit + every deck's tests
 
-Each deck is built in its own process by decks/<slug>/build.py, so the decks never share
+Each deck is built in its own process by <slug>/build.py, so the decks never share
 Python module state. The Pages site is written to docs/ with one folder per deck.
 """
 
@@ -102,7 +102,7 @@ def main() -> None:
         cmd = [sys.executable, "build.py", "--target", args.target]
         if base and args.target != "test":
             cmd += ["--pages-url", f"{base}{slug}/"]
-        run(cmd, ROOT / "decks" / slug)
+        run(cmd, ROOT / slug)
     if args.target in ("all", "presentation", "html"):
         write_landing_page()
 

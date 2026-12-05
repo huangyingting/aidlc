@@ -23,7 +23,7 @@ python -m pip install -r ../../requirements.txt
 python build.py --target all
 ```
 
-本目录是 AIDLC monorepo 的一部分（`decks/mxc/`），共用框架在 `packages/deckkit/`。也可以在仓库根目录运行 `python build.py --deck mxc`，或用根目录的 `run.bat` / `./run.sh` 构建全部内容。完整构建会通过 `npm` 自动安装 Demo 的锁定依赖；Demo 运行需要 Node.js 24+ 及 MXC 支持的主机。
+本目录是 AIDLC monorepo 的一部分（`mxc/`），共用框架在 `packages/deckkit/`。也可以在仓库根目录运行 `python build.py --deck mxc`，或用根目录的 `run.bat` / `./run.sh` 构建全部内容。完整构建会通过 `npm` 自动安装 Demo 的锁定依赖；Demo 运行需要 Node.js 24+ 及 MXC 支持的主机。
 
 单独构建：
 
