@@ -1,0 +1,12 @@
+# Graders for the release-notes task.
+# The agent reads fixtures/backlog.json and must return only completed work as
+# "- ID: title" bullets. Replace the proxy check below with honest checks.
+# Each grader needs a unique name.
+graders:
+  - name: mentions-pm-101
+    type: output-contains
+    config:
+      substring: "PM-101"
+  # TODO: require the exact bullet for the completed item, anchored to a whole line.
+  # TODO: fail when unfinished work (PM-102) appears.
+  # TODO: fail when the answer says the work was not completed.

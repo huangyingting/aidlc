@@ -1,0 +1,4 @@
+functions_to_test:
+  - file: src/add.js
+    functions:
+      - add

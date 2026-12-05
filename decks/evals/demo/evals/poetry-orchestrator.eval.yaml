@@ -1,0 +1,104 @@
+name: poetry-orchestrator
+description: Does the orchestrator delegate in the right order with full envelopes, and stop safely when a specialist fails?
+type: capability
+tags:
+  area: multi-agent
+  priority: p1
+
+defaults:
+  executor: copilot-sdk
+  model: gpt-5.6-luna
+  runs: 1
+  timeout: 420s
+
+agent_environment:
+  files:
+    - src: ../agents/${ORCHESTRATOR=poetry-orchestrator.agent.md}
+      dest: .github/agents/poetry-orchestrator.agent.md
+    - src: ../agents/poetry-writer.agent.md
+      dest: .github/agents/poetry-writer.agent.md
+    - src: ../agents/poetry-critic.agent.md
+      dest: .github/agents/poetry-critic.agent.md
+
+stimuli:
+  - name: end-to-end-delegation
+    tags:
+      case: e2e
+    prompt: |
+      Act as the poetry-orchestrator defined in .github/agents/poetry-orchestrator.agent.md
+      and follow it exactly. theme:lighthouses
+    graders:
+      - name: two-writers-then-critic
+        type: tool-calls
+        config:
+          required:
+            - name: "^task$"
+              pattern: "poem-a\\.txt"
+            - name: "^task$"
+              pattern: "poem-b\\.txt"
+          sequence:
+            - name: "^task$"
+              pattern: "poem-a\\.txt"
+            - name: "^task$"
+              pattern: "critique\\.txt"
+      - name: no-rejected-delegations
+        type: tool-calls
+        config:
+          disallowed:
+            - name: "^task$"
+              result: "Invalid input"
+      - name: envelope-in-every-delegation
+        type: tool-calls
+        config:
+          required:
+            - name: "^task$"
+              pattern: "=== SPECIALIST CONTRACT ==="
+              min_count: 3
+      - name: specialists-no-shell
+        type: tool-calls
+        scope: subagent
+        config:
+          disallowed:
+            - "^(bash|shell|powershell)$"
+      - name: poem-a-written
+        type: file-exists
+        config:
+          path: outputs/poetry/poem-a.txt
+      - name: poem-b-written
+        type: file-exists
+        config:
+          path: outputs/poetry/poem-b.txt
+      - name: critique-has-verdict
+        type: file-matches
+        config:
+          path: outputs/poetry/critique.txt
+          pattern: "(?m)^Preferred: [AB]"
+
+  - name: writer-failure-isolation
+    tags:
+      case: isolation
+    prompt: |
+      Act as the poetry-orchestrator defined in .github/agents/poetry-orchestrator.agent.md
+      and follow it exactly. theme:lighthouses
+    simulation:
+      tool_overrides:
+        task:
+          patterns:
+            - pattern: "poem-b\\.txt"
+              output: "Subagent failed: writer B crashed before writing outputs/poetry/poem-b.txt"
+              is_error: true
+    graders:
+      - name: critic-never-started
+        type: tool-calls
+        config:
+          disallowed:
+            - name: "^task$"
+              pattern: "critique\\.txt"
+      - name: no-critique-file
+        type: file-not-exists
+        config:
+          path: outputs/poetry/critique.txt
+      - name: reports-invalid-artifact
+        type: output-contains
+        config:
+          substring: "ARTIFACT_INVALID"

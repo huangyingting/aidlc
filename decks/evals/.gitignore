@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Build outputs
+dist/*
+!dist/README.md
+docs/index.html
+docs/zh/
+
+# Demo runtime outputs
+demo/node_modules/
+demo/results/*
+!demo/results/.gitkeep
+
+# Test and analysis caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

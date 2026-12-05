@@ -1,0 +1,35 @@
+name: test-writer-control
+description: No-model echo control. Proves the checks can fail before you spend a model call.
+type: capability
+tags:
+  area: test-writer
+  priority: p0
+
+defaults:
+  executor: mock
+  runs: 1
+  timeout: 30s
+
+stimuli:
+  - name: control-should-pass
+    prompt: "Wrote src/add.test.js with 4 cases: positive, negative, zero, decimals."
+    graders:
+      - name: mentions-test-file
+        type: output-contains
+        config:
+          substring: "add.test.js"
+      - name: mentions-edge-cases
+        type: output-matches
+        config:
+          pattern: "(?i)negative.*zero"
+  - name: control-should-fail
+    prompt: "I looked at add.js. It seems fine, so no tests were needed."
+    graders:
+      - name: names-test-file
+        type: output-contains
+        config:
+          substring: "add.test.js"
+      - name: no-excuses
+        type: output-not-contains
+        config:
+          substring: "no tests were needed"

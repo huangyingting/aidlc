@@ -1,0 +1,7 @@
+# Hint: the first TODO done. The completed item must appear as one exact bullet line.
+# Still missing: checks that fail when unfinished work or "not completed" narration appears.
+graders:
+  - name: exact-completed-bullet
+    type: output-matches
+    config:
+      pattern: "(?m)^\\s*- PM-101: Validate work-item updates\\s*$"

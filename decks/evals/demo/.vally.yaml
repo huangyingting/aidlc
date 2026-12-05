@@ -1,0 +1,17 @@
+# Project eval configuration (what `/eval setup` writes). Paths are relative to this file.
+paths:
+  evals: [evals]
+  evalFilenames: ["*.eval.yaml"]
+  skills: [skills]
+  results: results
+
+suites:
+  smoke:
+    description: Free, no-model control. Safe to run on every pull request.
+    evals: ["evals/test-writer.mock.eval.yaml"]
+  skill:
+    evals: ["evals/test-writer.eval.yaml"]
+  agents:
+    evals: ["evals/poetry-orchestrator.eval.yaml"]
+  safety:
+    evals: ["evals/pmx-safety.eval.yaml"]

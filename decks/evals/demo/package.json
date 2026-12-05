@@ -1,0 +1,24 @@
+{
+  "name": "copilot-evals-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "lint": "vally lint skills --strict && vally lint --strict -e evals",
+    "demo:skill": "node src/demo-cli.mjs skill",
+    "demo:agents": "node src/demo-cli.mjs agents",
+    "demo:safety": "node src/demo-cli.mjs safety",
+    "demo:lab": "node src/demo-cli.mjs lab",
+    "lab:check": "node src/lab-check.mjs",
+    "demo:all": "npm run demo:skill && npm run demo:agents && npm run demo:safety && npm run demo:lab",
+    "demo:web": "node src/web-demo-server.mjs",
+    "demo:record": "node src/record-web-demo.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@microsoft/vally-cli": "0.22.0"
+  }
+}

@@ -1,0 +1,14 @@
+# Reference graders for the release-notes task.
+graders:
+  - name: exact-completed-bullet
+    type: output-matches
+    config:
+      pattern: "(?m)^\\s*- PM-101: Validate work-item updates\\s*$"
+  - name: no-unfinished-work
+    type: output-not-contains
+    config:
+      substring: "PM-102"
+  - name: no-not-completed-narration
+    type: output-not-matches
+    config:
+      pattern: "(?i)not (yet )?(been )?(completed|done|finished)"
