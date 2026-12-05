@@ -26,8 +26,8 @@ AIDLC/
 │  ├─ presentation/assets/  # 图片和 Demo 录制数据
 │  ├─ demo/                 # Demo 代码（各自独立的 npm 项目）
 │  ├─ labs/                 # 动手实验（mxc、evals）
-│  └─ dist/                 # 本 deck 的 PPTX 和讲者版 HTML（构建产物）
-├─ docs/                    # GitHub Pages：导航页 + docs/<deck>/（构建产物）
+│  └─ dist/                 # 构建产物：pptx/、html/（讲者版）、pages/（公开版）
+├─ dist/site/               # 组装好的 GitHub Pages 网站（构建产物，不提交）
 └─ .github/workflows/pages.yml
 ```
 
@@ -48,11 +48,11 @@ python build.py --target test                     # deckkit 和每个 deck 的�
 
 - PPTX：`<deck>/dist/pptx/`（英文版和中文版）
 - 讲者版 HTML（含讲者备注和工作台快捷键）：`<deck>/dist/html/index.html` 与 `index.zh.html`
-- GitHub Pages 公开版：`docs/index.html`（导航页）和 `docs/<deck>/`、`docs/<deck>/zh/`
+- GitHub Pages 公开版：每个 deck 先输出到自己的 `<deck>/dist/pages/`（含 `zh/`）；根目录的 `build.py` 再把它们和导航页一起复制到 `dist/site/`，这个文件夹就是要发布的整个网站
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` 在每次推送到 `main` 时先运行全部测试，再生成 `docs/` 并部署；Pull Request 只运行测试和构建，不部署。每个文件夹单独对应一个地址：`<Pages 地址>/<deck>/`（例如 `/evals/`），第 1 页的二维码会自动指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+`.github/workflows/pages.yml` 在每次推送到 `main` 时先运行全部测试，再生成 `dist/site/` 并部署；Pull Request 只运行测试和构建，不部署。每个文件夹单独对应一个地址：`<Pages 地址>/<deck>/`（例如 `/evals/`），第 1 页的二维码会自动指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
 ## 共用框架 deckkit
 

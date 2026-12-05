@@ -7,10 +7,10 @@
 | 目录 | 用途 |
 |---|---|
 | `presentation/src/` | PPTX/HTML 生成器、29 页幻灯片源码和双语文本 |
-| `presentation/assets/` | GitHub Evals 官方截图与 Demo 录制数据 `demo-recordings.json` |
+| `presentation/assets/` | GitHub Evals 官方截图、手绘插图和 Demo 录制数据 `demo-recordings.json` |
 | `dist/pptx/` | 生成的 PowerPoint 文件 |
 | `dist/html/` | 生成的单文件 HTML（含讲者工具） |
-| `../../docs/evals/` | GitHub Pages 发布目录（在仓库根目录统一生成）|
+| `dist/pages/` | GitHub Pages 公开版（根目录的 `build.py` 会把它复制到 `dist/site/evals/`）|
 | `demo/` | 三个 Vally 评测 Demo 与动手实验的运行逻辑、PMX MCP 服务、命令行运行器、录制脚本和本机 Live Bridge |
 | `labs/` | 动手实验：任务说明、起始文件、提示和参考答案（验证器在 `demo/src/lab-check.mjs`） |
 
@@ -29,7 +29,7 @@
 需要 Python 3.9+；Demo 需要 Node.js 24+，真实运行还需要已登录的 GitHub Copilot CLI（1.0.85+）。
 
 ```text
-python -m pip install -r ../../requirements.txt
+python -m pip install -r ../requirements.txt
 python build.py --target all
 ```
 
@@ -49,7 +49,7 @@ python build.py --target demo
 - 本地讲者版双语 HTML（左下角 `EN | 中文` 同步页码切换，底部讲者工具栏 `Notes N` / `Studio D`，仅在本机 `file://` 或 `localhost` / `127.0.0.1` 下启用）：
   - 英文版：`dist/html/index.html`
   - 中文版：`dist/html/index.zh.html`（Live Bridge 下可通过 `/zh/` 访问）
-- GitHub Pages 公开版双语 HTML：仓库根目录的 `docs/evals/index.html`（英文 `/evals/`）与 `docs/evals/zh/index.html`（中文 `/evals/zh/`）；保留右上角 Demo 按钮和录制回放工作台，不含讲者备注、底部工具栏和 `N`/`D` 快捷键。
+- GitHub Pages 公开版双语 HTML：`dist/pages/index.html`（英文 `/evals/`）与 `dist/pages/zh/index.html`（中文 `/evals/zh/`）；保留右上角 Demo 按钮和录制回放工作台，不含讲者备注、底部工具栏和 `N`/`D` 快捷键。
 
 ## 三个 Demo 与动手实验
 
@@ -85,7 +85,7 @@ npm --prefix demo run lab:check -- labs/lab-01-honest-checks/starter/graders.yam
 
 ## GitHub Pages
 
-由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再生成 `docs/index.html`（导航页）和 `docs/evals/`，本 deck 的地址是 `<Pages 地址>/evals/`，第 1 页的二维码指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再把各 deck 的 `dist/pages/` 和导航页组装到根目录的 `dist/site/`，本 deck 的地址是 `<Pages 地址>/evals/`，第 1 页的二维码指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
 `.gitignore` 已排除 `dist/`、Demo 运行结果、`node_modules`、Python 缓存及本地 IDE 文件。
 
@@ -94,7 +94,7 @@ npm --prefix demo run lab:check -- labs/lab-01-honest-checks/starter/graders.yam
 - 幻灯片内容和中文讲者备注位于 `presentation/src/build_pptx.py`（主题和 `code_panel()`、`shot()`、`callout()` 等辅助函数在 `packages/deckkit/_pptx_core.py`）；英文备注、中文幻灯片文字和工作台中文文本位于 `presentation/src/i18n.py`。
 - 工作台位于 `presentation/src/build_html.py`；HTML 布局、讲者工具和快捷键在 `packages/deckkit/_html_core.py`。
 - Demo 的评测、Skill、Agent 和 MCP 服务位于 `demo/`，步骤定义在 `demo/src/eval-demos.mjs`。修改 Demo 后运行 `npm --prefix demo run demo:record` 更新录制数据。
-- 不要手工修改根目录 `docs/` 或 `dist/`，它们都是构建产物。
+- 不要手工修改 `dist/`，里面都是构建产物。
 
 ## 演示框架
 

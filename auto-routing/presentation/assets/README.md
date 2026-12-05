@@ -30,5 +30,5 @@ HTML embeds `.svg` files directly as native vector graphics (`data:image/svg+xml
 
 ## 3. Recorded interactive demo traces (`demo-recordings.json`)
 
-Embedded automatically into `dist/html/index.html` and `docs/index.html` by `build_html.py` so the Interactive Auto-Routing Studio works offline and on GitHub Pages across all 3 demos (`fusion`, `foundry`, `decision`).
+Embedded automatically into `dist/html/index.html` and `dist/pages/index.html` by `build_html.py` so the Interactive Auto-Routing Studio works offline and on GitHub Pages across all 3 demos (`fusion`, `foundry`, `decision`).
 

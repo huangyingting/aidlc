@@ -10,7 +10,7 @@
 | `presentation/assets/` | 插图与图片生成提示 |
 | `dist/pptx/` | 生成的 PowerPoint 文件 |
 | `dist/html/` | 生成的独立 HTML 网页 |
-| `../../docs/mxc/` | GitHub Pages 发布目录（在仓库根目录统一生成）|
+| `dist/pages/` | GitHub Pages 公开版（根目录的 `build.py` 会把它复制到 `dist/site/mxc/`）|
 | `demo/` | 使用官方 MXC Node.js SDK 的真实沙箱 Demo |
 | `labs/` | Hands-on lab 的任务、脚手架、验证器和参考答案 |
 
@@ -19,7 +19,7 @@
 需要 Python 3.9+。
 
 ```text
-python -m pip install -r ../../requirements.txt
+python -m pip install -r ../requirements.txt
 python build.py --target all
 ```
 
@@ -39,7 +39,7 @@ python build.py --target demo
 - 本地讲者版双语 HTML（左下角一键 `EN | 中文` 同步页码切换，含底部讲者工具栏 `Notes N` / `Studio D` 及 `N`/`D` 快捷键，仅在本机 `file://` 或 `localhost` / `127.0.0.1` 下启用）：
   - 英文版：`dist/html/index.html`（英文课件 + 英文讲者备注）
   - 中文版：`dist/html/index.zh.html`（中文课件 + 中文讲者备注；Live Bridge 下可通过 `/zh/` 访问）
-- GitHub Pages 公开版双语 HTML：仓库根目录的 `docs/mxc/index.html`（英文 `/mxc/`）与 `docs/mxc/zh/index.html`（中文 `/mxc/zh/`，左下角 `EN | 中文` 切换；保留页面右上角 Demo 入口按钮与录制回放工作台，不含底部 `Notes`、`Studio` 栏、讲者备注及 `N`/`D` 快捷键）
+- GitHub Pages 公开版双语 HTML：`dist/pages/index.html`（英文 `/mxc/`）与 `dist/pages/zh/index.html`（中文 `/mxc/zh/`，左下角 `EN | 中文` 切换；保留页面右上角 Demo 入口按钮与录制回放工作台，不含底部 `Notes`、`Studio` 栏、讲者备注及 `N`/`D` 快捷键）
 - Demo 1（ProcessContainer 文件 + 网络护栏）：`npm --prefix demo run demo:process`
 - Demo 2（IsolationSession 有状态 PTY）：`npm --prefix demo run demo:pty`；交互模式为 `npm --prefix demo run demo:pty:interactive`
 - Demo 3（Hyperlight MicroVM 实验性硬件微虚拟机）：`npm --prefix demo run demo:microvm`
@@ -52,7 +52,7 @@ Session Container 解决的是独立 Windows 用户/Session 与状态隔离，�
 
 ## GitHub Pages
 
-由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再生成 `docs/index.html`（导航页）和 `docs/mxc/`，本 deck 的地址是 `<Pages 地址>/mxc/`。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再把各 deck 的 `dist/pages/` 和导航页组装到根目录的 `dist/site/`，本 deck 的地址是 `<Pages 地址>/mxc/`。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
 HTML 为包含图片、样式、脚本与中文讲者备注的单文件。底部低干扰工具栏显示页码、`Notes` 与 `Studio`；按 `N` 或点击 `Notes` 展开/收起备注，翻页时备注同步更新，`Esc` 关闭备注，打开 Studio 时自动收起。备注与 PPTX 共用 `note()` 内容，打印时工具栏和备注均隐藏。
 
@@ -65,7 +65,7 @@ HTML 为包含图片、样式、脚本与中文讲者备注的单文件。底部
 - 幻灯片内容和备注位于 `presentation/src/build_pptx.py`；主题和辅助函数在 `packages/deckkit/_pptx_core.py`。
 - Demo 工作台位于 `presentation/src/build_html.py`；HTML 布局、讲者工具和快捷键在 `packages/deckkit/_html_core.py`。
 - 图片位于 `presentation/assets/images/`。
-- 不要手工修改根目录 `docs/` 或 `dist/`，它们都是构建产物。
+- 不要手工修改 `dist/`，里面都是构建产物。
 
 ## 演示框架
 

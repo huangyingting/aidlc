@@ -6,7 +6,8 @@
     python build.py --target test                    # deckkit + every deck's tests
 
 Each deck is built in its own process by <slug>/build.py, so the decks never share
-Python module state. The Pages site is written to docs/ with one folder per deck.
+Python module state. Each deck writes its public copy to <slug>/dist/pages/; this script
+copies them into dist/site/<slug>/ next to the landing page, ready to deploy.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import html
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -43,7 +45,7 @@ def run(cmd: list[str], cwd: Path) -> None:
     subprocess.run(cmd, cwd=str(cwd), check=True)
 
 
-def write_landing_page() -> None:
+def landing_page() -> str:
     cards = []
     for slug, meta in DECKS.items():
         en_title, en_desc = meta["en"]
@@ -81,10 +83,21 @@ h2{{margin:12px 0 8px;font-size:21px;line-height:1.25}}
 <p class="lead">Bilingual slide decks with replayable demos. Open a deck, press F for full screen and use the button on the demo slides to replay recorded runs.</p>
 <div class="grid">{''.join(cards)}</div></main></body></html>
 """
-    out = ROOT / "docs" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page, encoding="utf-8", newline="\n")
-    print(f"Saved landing page {out}")
+    return page
+
+
+def assemble_site() -> None:
+    site = ROOT / "dist" / "site"
+    if site.exists():
+        shutil.rmtree(site)
+    site.mkdir(parents=True)
+    for slug in DECKS:
+        pages = ROOT / slug / "dist" / "pages"
+        if pages.is_dir():
+            shutil.copytree(pages, site / slug)
+    (site / "index.html").write_text(landing_page(), encoding="utf-8", newline="\n")
+    (site / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Saved GitHub Pages site {site}/ (landing page + {', '.join(p.name for p in sorted(site.iterdir()) if p.is_dir())})")
 
 
 def main() -> None:
@@ -104,7 +117,7 @@ def main() -> None:
             cmd += ["--pages-url", f"{base}{slug}/"]
         run(cmd, ROOT / slug)
     if args.target in ("all", "presentation", "html"):
-        write_landing_page()
+        assemble_site()
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """Build command shared by every deck's build.py.
 
 Each deck runs ``python build.py --target all|presentation|pptx|html|demo|test`` from its
-own folder. Outputs: <slug>/dist/{pptx,html}/ for presenters and docs/<slug>/ at the
+own folder. Outputs: <slug>/dist/{pptx,html}/ for presenters and <slug>/dist/pages/ for the
 repository root for GitHub Pages.
 """
 from __future__ import annotations
@@ -76,7 +76,7 @@ def build_site(deck: Deck, pages_url: str | None) -> None:
     html_dir = deck.root / "dist" / "html"
     build_html.build(str(html_dir / "index.html"), images, 1600, pages_url=pages_url, presenter_tools=True, lang="en", alt_href="index.zh.html")
     build_html.build(str(html_dir / "index.zh.html"), images, 1600, pages_url=zh_url, presenter_tools=True, lang="zh", alt_href="index.html")
-    pages = REPO_ROOT / "docs" / deck.slug
+    pages = deck.root / "dist" / "pages"
     (pages / "zh").mkdir(parents=True, exist_ok=True)
     build_html.build(str(pages / "index.html"), images, 1600, pages_url=pages_url, presenter_tools=False, lang="en", alt_href="zh/")
     build_html.build(str(pages / "zh" / "index.html"), images, 1600, pages_url=zh_url, presenter_tools=False, lang="zh", alt_href="../")

@@ -3,9 +3,8 @@ __pycache__/
 .venv/
 *.egg-info/
 
-# Generated GitHub Pages site (python build.py)
-/docs/*
-!/docs/.nojekyll
+# Generated GitHub Pages site (python build.py -> dist/site)
+/dist/
 
 
 .idea/

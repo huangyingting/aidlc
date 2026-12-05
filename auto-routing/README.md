@@ -10,7 +10,7 @@
 | `presentation/assets/` | 手绘插图、原生矢量 `.svg` 图表与官方产品图，以及预录制交互轨迹 `demo-recordings.json` |
 | `dist/pptx/` | 生成的 PowerPoint 文件（含完整中文讲者备注） |
 | `dist/html/` | 生成的独立单文件 HTML 网页（集成交互式 Auto-Routing Studio） |
-| `../../docs/auto-routing/` | GitHub Pages 发布目录（在仓库根目录统一生成）|
+| `dist/pages/` | GitHub Pages 公开版（根目录的 `build.py` 会把它复制到 `dist/site/auto-routing/`）|
 | `demo/` | 命令行回放、本机 Live Bridge 服务与 Foundry / Decision-1.1 实时调用脚本 |
 
 ## 内容脉络（5 大模块 · 24 页）
@@ -26,7 +26,7 @@
 需要 Python 3.9+（运行 `demo` 需 Node.js 20+）。
 
 ```text
-python -m pip install -r ../../requirements.txt
+python -m pip install -r ../requirements.txt
 python build.py --target all
 ```
 
@@ -51,7 +51,7 @@ npm --prefix demo run demo:replay
 - **本地讲者版双语 HTML**（左下角一键 `EN | 中文` 同步页码切换，底部含讲者工具栏 `Notes N` / `Studio D` 及 `N`/`D` 快捷键，仅在本机 `file://` 或 `localhost` / `127.0.0.1` 下启用）：
   - 英文版：`dist/html/index.html`（英文课件 + 英文讲者备注）
   - 中文版：`dist/html/index.zh.html`（中文课件 + 中文讲者备注；Live Bridge 下可通过 `/zh/` 访问）
-- **GitHub Pages 公开版双语 HTML**：仓库根目录的 `docs/auto-routing/index.html`（英文 `/auto-routing/`）与 `docs/auto-routing/zh/index.html`（中文 `/auto-routing/zh/`，左下角 `EN | 中文` 切换；保留右上角 Demo 入口按钮与录制回放工作台，不含底部 `Notes`、`Studio` 栏、讲者备注及 `N`/`D` 快捷键）
+- **GitHub Pages 公开版双语 HTML**：`dist/pages/index.html`（英文 `/auto-routing/`）与 `dist/pages/zh/index.html`（中文 `/auto-routing/zh/`，左下角 `EN | 中文` 切换；保留右上角 Demo 入口按钮与录制回放工作台，不含底部 `Notes`、`Studio` 栏、讲者备注及 `N`/`D` 快捷键）
 - **网页集成可视化 Auto-Routing Studio**：
   - **操作与备注快捷键**：方向键 / PageUp / PageDown / 空格翻页，Shift+Space 返回，Home/End 跳至首页/末页；`F` 全屏；本地运行 `dist/html/index.html` 时，`N` 或底部 `Notes` 按钮展开/收起中文讲者备注浮层，`Esc` 关闭，`D` 打开可视化路由决策台；`Ctrl+P` 导出 PDF。
   - **GitHub Pages / 静态离线回放**：打开在线 Pages 或本地 `dist/html/index.html`，在第 11、13、19 页对应产品处或第 20–22 页点击右上角按钮（本地版还可在任意页按 `D`），即可在可视化工作台中逐步运行或 `Auto-Play` **Demo 1（Coding Agent · Fusion Single / Cascade / Critique / 99% Cache，4 个独立场景、5 次真实 CLI 调用）**、**Demo 2（Cloud API · Foundry Model Router，4 个场景）** 与 **Demo 3（App Controller · Microsoft-Decision-1.1，4 个生产场景、7 次真实请求，包含 1 次 JPEG 货损图片判断）**——全部 12 个场景均由真实 CLI / 云端 HTTP 调用实测抓包生成（零本地模拟、零客户端拼装）。Demo 1 的缓存场景包含一次真实预热和一次 `--resume` 追问。顶部实时汇总累计成本与耗时对比，工作台右上角支持一键切换 **`✦ Visual`（代码对比、评审意见与智能收件箱视图） | `Summary` | `{ } Raw Log`**；原始日志只显示当前步骤或当前自定义输入，切换步骤后不会混入前面的日志。
