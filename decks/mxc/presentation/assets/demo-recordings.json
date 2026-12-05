@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "sdkPackage": "@microsoft/mxc-sdk@1.1.0",
+  "platform": "win32/x64 (10.0.26300)",
+  "hostMeta": {
+    "username": "employee-desktop",
+    "sessionId": "1"
+  },
+  "steps": {
+    "pty": {
+      "1": [
+        {
+          "delayMs": 7,
+          "event": {
+            "kind": "step-start",
+            "demo": "pty",
+            "step": 1
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "phase",
+            "name": "provisioned",
+            "user": "S8-F5",
+            "workspace": "C:\\Users\\S8-F5\\Shared",
+            "text": "[POLICY] containment=\"isolation_session\"  (stateful Windows session)\n  network    : egress=\"allow\", ingress=\"allow\", hostLoopback=\"allow\"\n  isolation  : separate local Windows account + OS Session + isolated desktop (SendInput blocked)\n[RUN] provisionContainer({ containment: \"isolation_session\" }) -> spawnInContainerWithPty()\n  staged: incident-request.json & incident-approval.json -> C:\\Users\\S8-F5\\Shared\n✓ PASS — Provisioned isolated Windows operator \"S8-F5\" & opened 120x30 PowerShell PTY\nWhy: Stateful triage runs in its own Windows login instead of sharing the employee's desktop session.\n"
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "\n\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "PS C:\\Users\\S8-F5\\Shared> "
+          }
+        },
+        {
+          "delayMs": 2,
+          "event": {
+            "kind": "step-done",
+            "demo": "pty",
+            "step": 1,
+            "code": 0
+          }
+        }
+      ],
+      "2": [
+        {
+          "delayMs": 2,
+          "event": {
+            "kind": "step-start",
+            "demo": "pty",
+            "step": 2
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] Windows user SID boundary (Operator account vs. Host \"employee-desktop\")\n[RUN] Check $env:USERNAME / SessionId, then try Get-ChildItem \"C:\\Users\\employee-desktop\"\n"
+          }
+        },
+        {
+          "delayMs": 107,
+          "event": {
+            "kind": "identity",
+            "user": "S8-F5",
+            "sessionId": "11"
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "  operator=\"S8-F5\" (Session 11)  vs.  host=\"employee-desktop\" (Session 1)\n  stderr (OS): 对路径“C:\\Users\\employee-desktop”的访问被拒绝。\n✓ PASS — Verified separate Windows account (S8-F5, Session 11)\n✕ BLOCKED — Reading host profile \"C:\\Users\\employee-desktop\" failed (Access denied)\nWhy: Windows NTFS user ACLs block the isolated operator from reading the employee's profile.\n"
+          }
+        },
+        {
+          "delayMs": 122,
+          "event": {
+            "kind": "step-done",
+            "demo": "pty",
+            "step": 2,
+            "code": 0
+          }
+        }
+      ],
+      "3": [
+        {
+          "delayMs": 2,
+          "event": {
+            "kind": "step-start",
+            "demo": "pty",
+            "step": 3
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] Shared handoff workspace (C:\\Users\\S8-F5\\Shared) · scope=\"read-only-diagnostics\"\n[RUN] Get-Content .\\incident-request.json, .\\incident-approval.json\n"
+          }
+        },
+        {
+          "delayMs": 44,
+          "event": {
+            "kind": "approval",
+            "ticket": "INC-1042",
+            "scope": "read-only-diagnostics"
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "  ticket=INC-1042 · scope=read-only-diagnostics · approvedBy=on-call-operator\n✓ PASS — Staged ticket & read-only approval loaded inside persistent PTY\nWhy: Host stages only the specific files needed for this task into the ephemeral workspace.\n"
+          }
+        },
+        {
+          "delayMs": 134,
+          "event": {
+            "kind": "step-done",
+            "demo": "pty",
+            "step": 3,
+            "code": 0
+          }
+        }
+      ],
+      "4": [
+        {
+          "delayMs": 2,
+          "event": {
+            "kind": "step-start",
+            "demo": "pty",
+            "step": 4
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] Standard non-admin operator token (read service health OK; service mutation denied)\n[RUN] Get-Service Spooler, W32Time  &&  Stop-Service Spooler\n"
+          }
+        },
+        {
+          "delayMs": 40,
+          "event": {
+            "kind": "services",
+            "spooler": "Running",
+            "w32time": "Stopped"
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "  stdout: Spooler=Running, W32Time=Stopped\n  stderr (OS): 由于以下错误无法停止服务“Print Spooler (Spooler)”: 无法打开计算机“.”上的 Spooler 服务。\n✓ PASS — Inspected live Windows services (Spooler=Running, W32Time=Stopped)\n✕ BLOCKED — Stop-Service Spooler rejected by Windows service manager\nWhy: Non-elevated operator account can diagnose live services without permission to stop or reconfigure them.\n"
+          }
+        },
+        {
+          "delayMs": 123,
+          "event": {
+            "kind": "step-done",
+            "demo": "pty",
+            "step": 4,
+            "code": 0
+          }
+        }
+      ],
+      "5": [
+        {
+          "delayMs": 1,
+          "event": {
+            "kind": "step-start",
+            "demo": "pty",
+            "step": 5
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] Host-side output verification before consuming sandbox artifacts\n[RUN] Set-Content .\\triage-evidence.txt  ->  Host schema & ticket check\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "evidence",
+            "verified": true,
+            "content": "ticket=INC-1042\r\nscope=read-only-diagnostics\r\noperator=S8-F5\r\nsession_id=11\r\nservice=Spooler,status=Running\r\nservice=W32Time,status=Stopped"
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "  artifact: ticket=INC-1042 | scope=read-only-diagnostics | operator=S8-F5 | session_id=11 | service=Spooler,status=Running | service=W32Time,status=Stopped\n✓ PASS — Host independently validated triage-evidence.txt (INC-1042)\nWhy: Containment isn't trust — the host always validates sandbox output before acting on it.\n"
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "step-done",
+            "demo": "pty",
+            "step": 5,
+            "code": 0
+          }
+        }
+      ],
+      "6": [
+        {
+          "delayMs": 2,
+          "event": {
+            "kind": "step-start",
+            "demo": "pty",
+            "step": 6
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] Lifecycle teardown: stopContainer(id) + deprovisionContainer(id)\n[RUN] exit  ->  stop session  ->  delete temporary Windows operator account\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "✓ PASS — PTY closed, Windows session stopped, and temporary operator account deleted\nWhy: Always deprovision stateful containers so temporary accounts and workspaces never linger.\nPS session closed.\n"
+          }
+        },
+        {
+          "delayMs": 0,
+          "event": {
+            "kind": "step-done",
+            "demo": "pty",
+            "step": 6,
+            "code": 0
+          }
+        }
+      ]
+    },
+    "process": {
+      "1": [
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-start",
+            "demo": "process",
+            "step": 1
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"processcontainer\"  (demo/config/policy.json)\n  readonlyPaths : [\"input\"]\n  readwritePaths: [\"output\"]\n  deniedPaths   : [\"protected/denied.txt\"]\n  network       : egress=\"deny\", hostLoopback=\"deny\"\n[RUN] getPlatformSupport() + probe(ContainerRequest)\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "  Host backends: processcontainer, isolation_session, hyperlight, wslc\n  Enforced ProcessContainer tier: base-container\n✓ PASS — Native ProcessContainer verified (tier: base-container, zero unsandboxed fallback)\nWhy: Always probe host capabilities before running untrusted agent commands.\nSTEP 1 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 10,
+          "event": {
+            "kind": "step-done",
+            "demo": "process",
+            "step": 1,
+            "code": 0
+          }
+        }
+      ],
+      "2": [
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-start",
+            "demo": "process",
+            "step": 2
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"processcontainer\"  (demo/config/policy.json)\n  readonlyPaths : [\"input\"]\n  readwritePaths: [\"output\"]\n  deniedPaths   : [\"protected/denied.txt\"]\n  network       : egress=\"deny\", hostLoopback=\"deny\"\n[RUN] cmd.exe /c type input\\request.txt > output\\report.txt\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "  stdout: Summarize the approved input without accessing other files.\n  stdout: Result: access-controlled write\n✓ PASS — Command succeeded (exit code 0) — read input\\request.txt & wrote output\\report.txt\nWhy: input/ is granted in readonlyPaths and output/ is granted in readwritePaths.\nSTEP 2 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 11,
+          "event": {
+            "kind": "step-done",
+            "demo": "process",
+            "step": 2,
+            "code": 0
+          }
+        }
+      ],
+      "3": [
+        {
+          "delayMs": 8,
+          "event": {
+            "kind": "step-start",
+            "demo": "process",
+            "step": 3
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"processcontainer\"  (demo/config/policy.json)\n  readonlyPaths : [\"input\"]\n  readwritePaths: [\"output\"]\n  deniedPaths   : [\"protected/denied.txt\"]\n  network       : egress=\"deny\", hostLoopback=\"deny\"\n[RUN] cmd.exe /c type protected\\denied.txt\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "  stderr (OS): Access is denied. (Windows kernel ACL deny)\n✕ BLOCKED — Command failed (exit code 1) — OS blocked reading protected\\denied.txt\nWhy: deniedPaths: [\"protected/denied.txt\"] applied a kernel deny ACL, overriding the host user's own file access.\nSTEP 3 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 12,
+          "event": {
+            "kind": "step-done",
+            "demo": "process",
+            "step": 3,
+            "code": 0
+          }
+        }
+      ],
+      "4": [
+        {
+          "delayMs": 10,
+          "event": {
+            "kind": "step-start",
+            "demo": "process",
+            "step": 4
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"processcontainer\"  (network guardrail)\n  network.egress.default       : \"deny\"   (outbound internet blocked)\n  network.ingress.hostLoopback : \"allow\"  (local proxy/listener permitted)\n[RUN] curl.exe -sS --noproxy \"*\" --max-time 5 \"http://127.0.0.1:52820\"\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "  stdout: HTTP 200 \"MXC_LOOPBACK_OK\" from http://127.0.0.1:52820\n✓ PASS — Command succeeded (exit code 0) — reached approved local listener http://127.0.0.1:52820\nWhy: hostLoopback: \"allow\" lets the sandbox talk to a trusted local proxy/broker while internet egress stays denied.\nSTEP 4 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 13,
+          "event": {
+            "kind": "step-done",
+            "demo": "process",
+            "step": 4,
+            "code": 0
+          }
+        }
+      ],
+      "5": [
+        {
+          "delayMs": 8,
+          "event": {
+            "kind": "step-start",
+            "demo": "process",
+            "step": 5
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"processcontainer\"  (network guardrail)\n  network.egress.default       : \"deny\"   (outbound internet blocked)\n  network.ingress.hostLoopback : \"deny\"  (all local ports blocked)\n[RUN] curl.exe -sS --noproxy \"*\" --max-time 2 \"http://127.0.0.1:52825\"\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "  stderr (OS): curl: (7) Failed to connect to 127.0.0.1:52825 after 0 ms: Could not connect to server\n✕ BLOCKED — Command failed (exit code 7) — exact same curl command blocked from http://127.0.0.1:52825\nWhy: Changing only hostLoopback from \"allow\" to \"deny\" severed loopback access at the Windows network stack.\nSTEP 5 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 12,
+          "event": {
+            "kind": "step-done",
+            "demo": "process",
+            "step": 5,
+            "code": 0
+          }
+        }
+      ]
+    },
+    "microvm": {
+      "1": [
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-start",
+            "demo": "microvm",
+            "step": 1
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] version=\"1.1.0-alpha\" · containment=\"hyperlight\" (--experimental)\n  hyperlight.runtime : \"bash\" | \"python\" (Unikraft unikernel)\n  isolation          : Windows Hypervisor Platform hardware VM partition\n[RUN] wxc-exec --experimental --dry-run (validate contract & warm snapshots)\n  Host backends: processcontainer, isolation_session, hyperlight, wslc\n"
+          }
+        },
+        {
+          "delayMs": 51,
+          "event": {
+            "kind": "output",
+            "text": "  Snapshots verified: bash + python in mxc-hyperlight\n✓ PASS — Hyperlight MicroVM backend & pre-warmed memory snapshots ready\nWhy: Pre-warmed snapshots give hardware VM isolation in ~90 ms instead of multi-second cold VM boot.\nMICROVM STEP 1 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-done",
+            "demo": "microvm",
+            "step": 1,
+            "code": 0
+          }
+        }
+      ],
+      "2": [
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-start",
+            "demo": "microvm",
+            "step": 2
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"hyperlight\" · hyperlight={ runtime: \"bash\" }\n  kernelSharing : none (dedicated Unikraft guest kernel on Hypervisor)\n[RUN] uname -sr && uname -m && id -un && ls /\n"
+          }
+        },
+        {
+          "delayMs": 104,
+          "event": {
+            "kind": "output",
+            "text": "  HOST_OS=Windows_NT 10.0.26300 (x64)\n  GUEST_KERNEL=Unikraft 5.15.148-Ijiraq\n  GUEST_ARCH=x86_64\n  GUEST_ID=root:0\n  GUEST_ROOTFS=bin dev etc lib proc sbin sys tmp usr\nMICROVM_BOOT_MS=104\n✓ PASS — Command succeeded (104 ms) — running inside Unikraft 5.15 VM, not Windows NT\nWhy: Untrusted code executes on its own minimal unikernel inside a hardware-enforced partition.\nMICROVM STEP 2 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 11,
+          "event": {
+            "kind": "step-done",
+            "demo": "microvm",
+            "step": 2,
+            "code": 0
+          }
+        }
+      ],
+      "3": [
+        {
+          "delayMs": 7,
+          "event": {
+            "kind": "step-start",
+            "demo": "microvm",
+            "step": 3
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"hyperlight\" · hyperlight={ runtime: \"python\", timeout: 30000 }\n  hostFilesystem : unmounted  |  guestNetwork : disabled\n[RUN] python -c \"<AI-generated invoice reconciliation script>\"\n"
+          }
+        },
+        {
+          "delayMs": 95,
+          "event": {
+            "kind": "output",
+            "text": "  GUEST_PYTHON=3.12.15\n  EVAL_RESULT={\"approvedTotal\": 1865.5, \"flagged\": [\"INV-9042\"]}\n✓ PASS — Command succeeded (95 ms) — Python 3.12 reconciled invoices safely\nWhy: Pure compute runs at near-native speed via stdout JSON without needing any host disk or network.\nMICROVM STEP 3 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-done",
+            "demo": "microvm",
+            "step": 3,
+            "code": 0
+          }
+        }
+      ],
+      "4": [
+        {
+          "delayMs": 8,
+          "event": {
+            "kind": "step-start",
+            "demo": "microvm",
+            "step": 4
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"hyperlight\" · zero-host-surface VM air gap\n  hostMounts : [] (none)  |  hostEnv : isolated  |  sockets : disabled\n[RUN] python -c \"open('C:/Windows/System32/drivers/etc/hosts'); os.environ['USERPROFILE']; socket.connect(('127.0.0.1',80))\"\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "  stderr (OS): ERR_FS=FileNotFoundError: [Errno 2] No such file or directory: 'C:/Windows/System32/drivers/etc/hosts'\n  stderr (OS): ERR_ENV=KeyError: 'USERPROFILE' not in guest env\n  stderr (OS): ERR_NET=PermissionError: [Errno 13] Permission denied\n✕ BLOCKED — All 3 escape attempts failed (FileNotFoundError, KeyError, PermissionError Errno 13)\nWhy: The MicroVM has no mounted host drives, no inherited host env vars, and no network stack.\nMICROVM STEP 4 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-done",
+            "demo": "microvm",
+            "step": 4,
+            "code": 0
+          }
+        }
+      ],
+      "5": [
+        {
+          "delayMs": 8,
+          "event": {
+            "kind": "step-start",
+            "demo": "microvm",
+            "step": 5
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "[POLICY] containment=\"hyperlight\" · ephemeral warm-snapshot restore\n  persistence : none (every invocation restores the clean memory snapshot)\n[RUN] Run A: write /tmp/agent-residue.txt  ->  Run B: open('/tmp/agent-residue.txt')\n"
+          }
+        },
+        {
+          "delayMs": 140,
+          "event": {
+            "kind": "output",
+            "text": "  Run A (88 ms): RUN_A_WROTE_TMP=True\n  stderr (OS): Run B (85 ms): RUN_B_ERR=FileNotFoundError: [Errno 2] No such file or directory: '/tmp/agent-residue.txt'\n✕ BLOCKED — Run B could not read Run A's /tmp/agent-residue.txt (FileNotFoundError)\n✓ PASS — Snapshot wiped clean across runs (88 ms + 85 ms, zero state residue)\nWhy: Each call restores a fresh memory snapshot, so malware or temp files vanish immediately on exit.\nMICROVM STEP 5 COMPLETE\n"
+          }
+        },
+        {
+          "delayMs": 9,
+          "event": {
+            "kind": "step-done",
+            "demo": "microvm",
+            "step": 5,
+            "code": 0
+          }
+        }
+      ]
+    }
+  },
+  "ptyCommands": [
+    {
+      "label": "whoami",
+      "command": "whoami",
+      "aliases": [
+        "whoami"
+      ],
+      "events": [
+        {
+          "delayMs": 6,
+          "event": {
+            "kind": "output",
+            "text": "whoami\n"
+          }
+        },
+        {
+          "delayMs": 44,
+          "event": {
+            "kind": "output",
+            "text": "WIN11-HOST\\s8-f5\nPS C:\\Users\\S8-F5\\Shared> "
+          }
+        }
+      ]
+    },
+    {
+      "label": "pwd",
+      "command": "pwd",
+      "aliases": [
+        "pwd",
+        "gl",
+        "get-location"
+      ],
+      "events": [
+        {
+          "delayMs": 2,
+          "event": {
+            "kind": "output",
+            "text": "pwd\n\nPath\n----\nC:\\Users\\S8-F5\\Shared\nPS C:\\Users\\S8-F5\\Shared> "
+          }
+        }
+      ]
+    },
+    {
+      "label": "ls",
+      "command": "Get-ChildItem -Name",
+      "aliases": [
+        "ls",
+        "dir",
+        "gci",
+        "get-childitem",
+        "get-childitem -name"
+      ],
+      "events": [
+        {
+          "delayMs": 1,
+          "event": {
+            "kind": "output",
+            "text": "Get-ChildItem -Name\nincident-approval.json\nincident-request.json\ntriage-evidence.txt\nPS C:\\Users\\S8-F5\\Shared> "
+          }
+        }
+      ]
+    },
+    {
+      "label": "Get-Service Spooler,W32Time",
+      "command": "Get-Service Spooler, W32Time | Format-Table -AutoSize",
+      "aliases": [
+        "get-service spooler,w32time",
+        "get-service spooler, w32time",
+        "get-service spooler, w32time | format-table -autosize"
+      ],
+      "events": [
+        {
+          "delayMs": 2,
+          "event": {
+            "kind": "output",
+            "text": "Get-Service Spooler, W32Time | Format-Table -AutoSize\n\nStatus  Name    DisplayName  \n------  ----    -----------\nRunning Spooler Print Spooler\nStopped W32Time Windows Time\n\n\nPS C:\\Users\\S8-F5\\Shared> "
+          }
+        }
+      ]
+    },
+    {
+      "label": "cat triage-evidence.txt",
+      "command": "Get-Content .\\triage-evidence.txt",
+      "aliases": [
+        "cat triage-evidence.txt",
+        "cat .\\triage-evidence.txt",
+        "cat ./triage-evidence.txt",
+        "type triage-evidence.txt",
+        "type .\\triage-evidence.txt",
+        "get-content .\\triage-evidence.txt",
+        "get-content triage-evidence.txt"
+      ],
+      "events": [
+        {
+          "delayMs": 3,
+          "event": {
+            "kind": "output",
+            "text": "Get-Content .\\triage-evidence.txt\nticket=INC-1042\nscope=read-only-diagnostics\noperator=S8-F5\nsession_id=11\nservice=Spooler,status=Running\nservice=W32Time,status=Stopped\nPS C:\\Users\\S8-F5\\Shared> "
+          }
+        }
+      ]
+    }
+  ]
+}
