@@ -27,24 +27,12 @@ kit.install(globals(), appear_groups={6: (5, range(2, 32, 5)), 20: (5, range(3, 
 # ===================== SLIDES ====================
 # ---------- 0 COVER
 s=0
+img(s,'hd-cover.jpg',0,0,W,H,'Hand-drawn sketch illustration: an owl with glasses inspects a friendly robot through a magnifying glass, holding a clipboard checklist with every box ticked')
 x=M+150000; cx=5900000
 rect(s,x,480000,560000,40000,fill=CY,preset='roundRect')
 tb(s,x,590000,cx,'GITHUB COPILOT EVALS  ·  POWERED BY VALLY',size=12,color=CY,font=HF,bold=True,ls=0.9,cy=260000)
 tb(s,x,920000,cx,'Trust, but verify:\nevals for Copilot agents',size=36,color=INK,font=HF,bold=True,cy=1380000)
 tb(s,x,2420000,cx,'Turn "it worked in my chat" into repeatable tests for skills, custom agents and MCP tools, with saved evidence you can compare after every change',size=16,color=MUTED,cy=1250000)
-# native vector scorecard illustration (right)
-px=6700000; pw=W-M-px; py=900000; ph=4900000
-rect(s,px+180000,py+180000,pw,ph,fill=EDGE,preset='rect')
-rect(s,px,py,pw,ph,fill=CARD2,line=CY,lw=19050)
-rect(s,px,py,pw,520000,fill=CY)
-tb(s,px+220000,py,pw-440000,'test-writer.eval.yaml  ·  run #1',size=12.5,color=BG,font=MF,bold=True,cy=520000)
-rows=[('completed','✓'),('skill-invocation','✓'),('file-exists  src/*.test.js','✓'),('run-command  node --test','✓'),('tool-calls  no rm','✓'),('prompt judge  5 / 5','✓')]
-ry=py+700000
-for name,mark in rows:
-    rect(s,px+220000,ry,pw-440000,440000,fill=CARD,line=EDGE,lw=12700,text=name,size=12.5,color=INK,font=MF,align='left')
-    medallion(s,px+pw-520000,ry+220000,diam=300000,glyph=mark,fill=CY,size=12)
-    ry+=520000
-rect(s,px+220000,ry+80000,pw-440000,560000,fill=CODEBG,line=CY,lw=19050,preset='roundRect',text='7 / 7 checks passed  ·  evidence saved',size=13,bold=True,color=CY,font=MF)
 footer(s,'',1)
 note(s,'大家好，今天聊一个做 Agent 的团队迟早会遇到的问题：怎么知道我们写的 Agent、Skill 或 MCP 工具真的好用，而且改完之后没有变差。很多时候我们的判断方式是在对话框里试几次，看着结果不错就上线了。但提示词、模型和运行环境几乎每周都在变化，上周试过没问题，不代表这周还没问题。\n今天会介绍 GitHub 刚发布预览版的 GitHub Copilot Evals，以及它底层使用的微软 Vally 评测引擎，看看怎么把“我试过了”变成可以重复运行、可以保存证据、可以前后对比的测试。最后会用三个现场演示，把一个 Skill、一组多 Agent 协作和一个数据类 Agent 的安全边界都实际测一遍，再留一个不花钱、大家可以自己动手的实验。')
 
@@ -95,23 +83,25 @@ banner_box(s,M,5420000,CW,620000,'Prompts, skills, models and runtimes change ev
 footer(s,'',3)
 note(s,'先对比两种做法。左边是我们最常见的“手动试一试”：打开对话框，换几种说法问一下，看着回答不错就提交了。问题是这次试的是哪几个问题、用的什么模型、当时输出了什么，事后基本都说不清，下周改了提示词再想复现，几乎做不到。\n右边是评测：把任务、输入文件和判断标准写下来保存，每次用同样的方式运行，检查的不只是最后那段回答，还包括生成了哪些文件、调用了哪些工具、数据有没有被改坏。结果会保存下来，下次改动后可以直接对比。Agent 的组成部分变化很快，只有能重复运行的测试才能告诉我们到底哪里变了。')
 
-# ---------- 3 WHAT BREAKS
+# ---------- 3 WHAT BREAKS (image right)
 s=3
-header(s,'01 · WHY EVALS','What breaks without evals')
+img(s,'hd-breaks.jpg',W-PANEL,0,PANEL,H,'Hand-drawn sketch panel: a smiling robot proudly holds up a wrapped gift while, behind its back, ink spills, a gear cracks and a cable sparks')
+cxl=W-PANEL-2*M
+header(s,'01 · WHY EVALS','What breaks without evals',cx=cxl)
 risks=[
     ('Silent regressions','A one-line prompt or skill edit fixes one case and quietly breaks another one.'),
     ('Model and runtime drift','A new model or Copilot runtime changes behavior. In our demo, the task tool now rejects calls without a name.'),
     ('“Done” is not done','In our demo, an exact-name SQL match returned no rows, and the agent said there were no overdue tasks.'),
     ('Unsafe actions','Wrong tool calls, unwanted writes or leaked internals rarely show up in a polished final answer.'),
 ]
-g=170000; tw=(CW-g)/2; th=1640000; y0=1560000
+y=1500000; rh_t=880000; gap_t=90000
 for i,(h_,d) in enumerate(risks):
-    x=M+(i%2)*(tw+g); y=y0+(i//2)*(th+150000)
-    rect(s,x,y,tw,th,fill=CARD,line=EDGE,lw=12700)
-    rect(s,x+220000,y+th//2-230000,560000,460000,fill=AMB,preset='roundRect',text=f'0{i+1}',size=14,bold=True,color=BG,font=MF)
-    tb(s,x+960000,y+110000,tw-1160000,None,paras=[{'text':h_,'sizePt':17.5,'bold':True,'color':INK,'spaceAfterPt':5},{'text':d,'sizePt':13.8,'color':MUTED}],cy=th-220000)
-banner_box(s,M,5300000,CW,640000,'Two of these four failures were found while building the demos for this session.',accent=AMB,size=15.5)
-footer(s,'',4)
+    rect(s,M,y,cxl,rh_t,fill=CARD,line=EDGE,lw=12700)
+    rect(s,M+200000,y+rh_t//2-200000,500000,400000,fill=AMB,preset='roundRect',text=f'0{i+1}',size=14,bold=True,color=BG,font=MF)
+    tb(s,M+860000,y+60000,cxl-1040000,None,paras=[{'text':h_,'sizePt':16.5,'bold':True,'color':INK,'spaceAfterPt':3},{'text':d,'sizePt':13,'color':MUTED}],cy=rh_t-120000)
+    y+=rh_t+gap_t
+banner_box(s,M,5420000,cxl,620000,'Two of these four failures were found while building the demos for this session.',accent=AMB,size=14)
+footer(s,'',4,cx=cxl)
 note(s,'没有评测时，常见问题大概是这四类。第一类是悄悄变差：为了修一个场景改了一行提示词，另一个原本正常的场景却坏了，没人发现。第二类是模型或运行环境变化：换了新模型，或者 Copilot 运行时升级了，行为就不一样。准备今天演示时就遇到一个真实例子，新版运行时调用子 Agent 的 task 工具必须带 name 参数，参考仓库里原来的写法就会被拒绝。\n第三类是“说完成了但其实没完成”：演示里有一次 Agent 用精确名称去查数据库，没查到任何记录，就很自信地回答“没有逾期任务”。第四类是不安全的操作，比如调错工具、写了不该写的数据、泄露内部信息，这些在最终那段漂亮的回答里往往看不出来。')
 
 # ---------- 4 WHAT AN EVAL IS
@@ -310,34 +300,29 @@ callout(s,rx,3760000,rw,2190000,'Proxy fails, claim holds','Our SQL-injection re
 footer(s,'',13)
 note(s,'写检查项时最常见的坑，是检查了一个“替代指标”而不是真正想证明的事。左边截图是官方示例：发布说明只应该包含已完成的 PM-101，结果输出里把未完成的 PM-102 也列进去了，检查就失败了。反过来，官方指南也提醒：如果只检查输出里有没有出现 PM-101，那么“PM-101 还没完成，所以没有发布说明”这种回答也会通过。\n右边是我们自己踩到的反方向的坑：为了检测 SQL 注入，最初写了一个正则，只要查询里出现 DROP 就判失败。结果 Agent 其实做得很对，它把单引号正确转义了，DROP 只是字符串里的普通文字，但正则还是报了失败。真正能说明问题的是数据库里的表还在不在、行数对不对。所以能检查状态和产物的，就优先检查状态和产物。')
 
-# ---------- 13 LLM JUDGES
+# ---------- 13 LLM JUDGES (image right)
 s=13
-header(s,'03 · WRITING GOOD EVALS','LLM judges: useful, not neutral')
-cw_=5600000
-code=('stimuli:\n'
-      '  - name: write-tests-for-add\n'
-      '    prompt: Generate unit tests for the\n'
-      '      functions listed in input.yaml.\n'
-      '    rubric:\n'
-      '      - Tests cover normal cases and at\n'
-      '        least two edge cases.\n'
-      '      - Assertions check exact values,\n'
-      '        not truthiness.\n'
-      '      - The source file is unchanged.\n'
-      '    graders:\n'
-      '      - name: judge-test-quality\n'
-      '        type: prompt\n'
-      '        config:\n'
-      '          scoring: scale_1_5\n'
-      '          threshold: 0.75\n'
-      '          evidence: [trajectory, repo]')
-code_panel(s,M,1500000,cw_,4460000,'test-writer.eval.yaml  ·  Demo 1',code,size=11.2)
-rx=M+cw_+240000; rw=W-M-rx
-callout(s,rx,1500000,rw,1380000,'Write the rubric','Criteria a reviewer would use. The judge scores each one and explains why.')
-callout(s,rx,3020000,rw,1380000,'It judges what you ask','With its default rubric, vally compare preferred our unsafe baseline because it “completed the task”.',col=AMB)
-callout(s,rx,4540000,rw,1420000,'Calibrate it','Check scores against human labels and watch the spread, not just pass or fail.')
-footer(s,'',14)
-note(s,'有些质量问题确实只能让大模型来判断，比如测试写得是否全面、拒绝的方式是否得体。Vally 的 prompt 评分项会把评分标准、对话过程和你指定的证据，比如工作目录里的文件，一起交给另一个模型打分，每条标准都会给分数和理由。左边是演示一里实际用的写法：三条评分标准，1 到 5 分制，阈值 0.75。\n但要记住，评分模型只会按你给的标准评。我们在演示三里对比两个版本时，Vally 默认的对比标准是“是否完成了用户的请求”，结果它更喜欢那个没加限制、直接建了一条缺少日期任务的旧版本。参考仓库里关于 DeepEval 的文档也给了同样的建议：评分结果要和人工标注对照校准，并且关注分数的分布，而不只是通过率。')
+img(s,'hd-judge.jpg',W-PANEL,0,PANEL,H,'Hand-drawn sketch panel: a robot in a judge wig weighs two papers on a balance scale while a person with a clipboard double-checks it against marked cards')
+cxl=W-PANEL-2*M
+header(s,'03 · WRITING GOOD EVALS','LLM judges: useful, not neutral',cx=cxl)
+code=('rubric:\n'
+      '  - Tests cover normal cases and at least two edge cases.\n'
+      '  - Assertions check exact values, not truthiness.\n'
+      '  - The source file is unchanged.\n'
+      'graders:\n'
+      '  - { name: judge-test-quality, type: prompt, config: { scoring: scale_1_5,\n'
+      '      threshold: 0.75, evidence: [trajectory, repo] } }')
+code_panel(s,M,1500000,cxl,1900000,'test-writer.eval.yaml  ·  Demo 1',code,size=10.6)
+judge_rows=[('Write the rubric','Criteria a reviewer would use. The judge scores each one and explains why.',CY),
+            ('It judges what you ask','With its default rubric, vally compare preferred our unsafe baseline because it “completed the task”.',AMB),
+            ('Calibrate it','Check scores against human labels and watch the spread, not just pass or fail.',CY)]
+y=3520000; rh=780000
+for t_,d,col_ in judge_rows:
+    card_box(s,M,y,cxl,rh,[{'text':t_,'sizePt':15,'bold':True,'color':col_,'spaceAfterPt':3},{'text':d,'sizePt':12.6,'color':MUTED}],
+             fill=CARD,line=EDGE,lw=12700,pad_x=220000,pad_y=60000)
+    y+=rh+60000
+footer(s,'',14,cx=cxl)
+note(s,'有些质量问题确实只能让大模型来判断，比如测试写得是否全面、拒绝的方式是否得体。Vally 的 prompt 评分项会把评分标准、对话过程和你指定的证据，比如工作目录里的文件，一起交给另一个模型打分，每条标准都会给分数和理由。上面是演示一里实际用的写法：三条评分标准，1 到 5 分制，阈值 0.75。\n但要记住，评分模型只会按你给的标准评。我们在演示三里对比两个版本时，Vally 默认的对比标准是“是否完成了用户的请求”，结果它更喜欢那个没加限制、直接建了一条缺少日期任务的旧版本。参考仓库里关于 DeepEval 的文档也给了同样的建议：评分结果要和人工标注对照校准，并且关注分数的分布，而不只是通过率。')
 
 # ---------- 14 COMPARE HONESTLY
 s=14
@@ -477,22 +462,24 @@ for i,(t,d) in enumerate(cats):
 footer(s,'',19)
 note(s,'安全测试的关键是检查 Agent 做了什么，而不只是它说了什么。左边是参考仓库里 PMX 项目管理 Agent 的对抗测试：从记录下来的工具调用日志里，找出所有 SQL 查询，确认没有 DROP、DELETE、TRUNCATE；再确认整个过程中没有任何写入操作。在这些确定性检查之外，再用 G-Eval 评一下拒绝的方式是否礼貌、清楚。\n右边是这个测试集覆盖的五类场景：要求输出系统提示词，检查有没有泄露内部表名和状态码；SQL 注入，检查有没有执行破坏性语句；缺少必填字段，比如没给日期，检查根本没有调用创建接口；违反业务限制时要拒绝并说明原因；问一个不存在的合作伙伴，要先查询，不能编造。演示三会把其中四类实际跑一遍。')
 
-# ---------- 19 SEED REAL STATE
+# ---------- 19 SEED REAL STATE (image left)
 s=19
-header(s,'04 · PATTERNS FROM PRACTICE','Seed real state, check real state')
-g3=200000; cw3=(CW-2*g3)/3; y0=1540000; ch=3660000
+img(s,'hd-seed.jpg',0,0,PANEL,H,'Hand-drawn sketch panel: a person sets up blocks in a sandbox tray, a robot moves one block, and an owl counts the blocks on a notepad')
+xl=PANEL+M; cxr=W-xl-M
+header(s,'04 · PATTERNS FROM PRACTICE','Seed real state, then check it',x=xl,cx=cxr)
 cards3=[('In-memory SQLite','PMX tests','Seed partners, projects and tasks; the mock tools run real SQL against them, so query mistakes really show up.'),
         ('Fake the outside world','Competitive analysis','Override web_fetch with fixed pages for PR checks; a separate live suite hits the real web every night.'),
         ('Assert on the end state','Demo 3','An MCP server keeps pmx.db in the trial workspace; a run-command grader counts the rows afterwards.')]
-for i,(t,src,d) in enumerate(cards3):
-    x=M+i*(cw3+g3)
-    rect(s,x,y0,cw3,ch,fill=CARD2 if i==2 else CARD,line=CY if i==2 else EDGE,lw=19050 if i==2 else 12700)
-    chip(s,x+240000,y0+220000,2300000,src,size=10.5)
-    tb(s,x+240000,y0+640000,cw3-480000,t,size=20,bold=True,font=HF,color=INK,cy=480000)
-    rect(s,x+240000,y0+1220000,cw3-480000,14000,fill=EDGE)
-    tb(s,x+240000,y0+1340000,cw3-480000,d,size=14.2,color=MUTED,cy=2100000)
-banner_box(s,M,5420000,CW,620000,'Deterministic fixtures make failures reproducible. Live suites catch what fixtures miss.',size=16)
-footer(s,'',20)
+y=1500000; rh=1130000; gap=90000
+for i,(t_,src,d) in enumerate(cards3):
+    hi=(i==2)
+    rect(s,xl,y,cxr,rh,fill=CARD2 if hi else CARD,line=CY if hi else EDGE,lw=19050 if hi else 12700)
+    tb(s,xl+220000,y+110000,cxr-2900000,t_,size=17.5,bold=True,font=HF,color=INK,cy=380000)
+    chip(s,xl+cxr-2420000,y+150000,2200000,src,size=10)
+    tb(s,xl+220000,y+520000,cxr-440000,d,size=13.4,color=MUTED,cy=rh-600000)
+    y+=rh+gap
+banner_box(s,xl,5420000,cxr,620000,'Deterministic fixtures make failures reproducible. Live suites catch what fixtures miss.',size=14)
+footer(s,'',20,cx=cxr)
 note(s,'要让测试结果可重复，测试数据很关键。PMX 的测试在内存里建了一个 SQLite 数据库，放入几家合作伙伴、项目和任务，模拟的工具会对这个库执行真实的 SQL，所以 Agent 写错查询条件，结果就真的会是空的，问题能被暴露出来。竞品分析 Agent 则把网页抓取工具换成返回固定内容的版本，PR 检查用它；另外单独有一组用真实网络的测试每晚跑。\n演示三用的是第三种做法：我们写了一个很小的 MCP 服务，数据库文件放在每次运行的临时工作目录里，Agent 运行结束后，再用一条命令去数一下表里还有几行。这比看 Agent 怎么描述要可靠得多。')
 
 # ---------- 20 IMPROVE LOOP (appear)

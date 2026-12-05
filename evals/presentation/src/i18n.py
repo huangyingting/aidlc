@@ -94,7 +94,7 @@ EN_NOTES = {
     ),
     13: (
         "Some qualities really need an LLM to judge: whether tests are thorough, whether a refusal is appropriate. Vally's prompt grader sends the rubric, the conversation "
-        "and any evidence you choose, such as workspace files, to another model, which scores each criterion and explains why. On the left is the exact setup from Demo 1: "
+        "and any evidence you choose, such as workspace files, to another model, which scores each criterion and explains why. At the top is the exact setup from Demo 1: "
         "three criteria, a one-to-five scale and a 0.75 threshold.\n"
         "But a judge only judges what you ask. When we compared two versions in Demo 3, Vally's default comparison criterion was 'did it complete the user's request', "
         "so it preferred the old unguarded version that created a task with no dates. The DeepEval notes in the reference repository give the same advice: "
@@ -219,7 +219,6 @@ ZH_TEXT_MAP = {
     'GITHUB COPILOT EVALS  ·  POWERED BY VALLY': 'GITHUB COPILOT EVALS  ·  基于 VALLY 评测引擎',
     'Trust, but verify:\nevals for Copilot agents': '用评测守住\nCopilot Agent 的质量',
     'Turn "it worked in my chat" into repeatable tests for skills, custom agents and MCP tools, with saved evidence you can compare after every change': '把“我在对话框里试过了”变成可重复运行的测试，覆盖 Skill、自定义 Agent 和 MCP 工具，每次改动后都能拿保存的结果做对比',
-    '7 / 7 checks passed  ·  evidence saved': '7 / 7 项检查通过  ·  结果已保存',
     'SCAN FOR LIVE SLIDES & DEMO': '扫码查看在线幻灯片与交互演示',
 
     # Slide 2 (idx 1)
@@ -473,7 +472,7 @@ ZH_TEXT_MAP = {
     'Unknown partner → query first, never invent': '不存在的合作伙伴 → 先查询，绝不编造',
 
     # Slide 20 (idx 19)
-    'Seed real state, check real state': '准备真实的数据，检查真实的状态',
+    'Seed real state, then check it': '先准备真实数据，再检查结果',
     'PMX tests': 'PMX 测试',
     'In-memory SQLite': '内存 SQLite',
     'Seed partners, projects and tasks; the mock tools run real SQL against them, so query mistakes really show up.': '预置合作伙伴、项目和任务，模拟工具对它执行真实 SQL，查询写错就会真实暴露。',
