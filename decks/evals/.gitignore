@@ -5,8 +5,6 @@ __pycache__/
 # Build outputs
 dist/*
 !dist/README.md
-docs/index.html
-docs/zh/
 
 # Demo runtime outputs
 demo/node_modules/

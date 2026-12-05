@@ -10,10 +10,9 @@
 | `presentation/assets/` | GitHub Evals 官方截图与 Demo 录制数据 `demo-recordings.json` |
 | `dist/pptx/` | 生成的 PowerPoint 文件 |
 | `dist/html/` | 生成的单文件 HTML（含讲者工具） |
-| `docs/` | GitHub Pages 发布目录，构建时复制 HTML |
+| `../../docs/evals/` | GitHub Pages 发布目录（在仓库根目录统一生成）|
 | `demo/` | 三个 Vally 评测 Demo 与动手实验的运行逻辑、PMX MCP 服务、命令行运行器、录制脚本和本机 Live Bridge |
 | `labs/` | 动手实验：任务说明、起始文件、提示和参考答案（验证器在 `demo/src/lab-check.mjs`） |
-| `.github/workflows/pages.yml` | GitHub Pages 自动构建与部署 |
 
 ## 内容脉络（7 个部分 · 29 页）
 
@@ -30,11 +29,11 @@
 需要 Python 3.9+；Demo 需要 Node.js 24+，真实运行还需要已登录的 GitHub Copilot CLI（1.0.85+）。
 
 ```text
-python -m pip install -r requirements.txt
+python -m pip install -r ../../requirements.txt
 python build.py --target all
 ```
 
-Windows 可运行 `run.bat`，macOS/Linux 可运行 `./run.sh`。`--target all` 会安装 Demo 的锁定依赖，并对所有评测文件做静态检查、运行 Demo 单元测试，**不会调用模型**。
+本目录是 AIDLC monorepo 的一部分（`decks/evals/`），共用框架在 `packages/deckkit/`。也可以在仓库根目录运行 `python build.py --deck evals`，或用根目录的 `run.bat` / `./run.sh` 构建全部内容。`--target all` 会安装 Demo 的锁定依赖，并对所有评测文件做静态检查、运行 Demo 单元测试，**不会调用模型**。
 
 单独构建：
 
@@ -50,7 +49,7 @@ python build.py --target demo
 - 本地讲者版双语 HTML（左下角 `EN | 中文` 同步页码切换，底部讲者工具栏 `Notes N` / `Studio D`，仅在本机 `file://` 或 `localhost` / `127.0.0.1` 下启用）：
   - 英文版：`dist/html/index.html`
   - 中文版：`dist/html/index.zh.html`（Live Bridge 下可通过 `/zh/` 访问）
-- GitHub Pages 公开版双语 HTML：`docs/index.html`（英文 `/`）与 `docs/zh/index.html`（中文 `/zh/`）；保留右上角 Demo 按钮和录制回放工作台，不含讲者备注、底部工具栏和 `N`/`D` 快捷键。
+- GitHub Pages 公开版双语 HTML：仓库根目录的 `docs/evals/index.html`（英文 `/evals/`）与 `docs/evals/zh/index.html`（中文 `/evals/zh/`）；保留右上角 Demo 按钮和录制回放工作台，不含讲者备注、底部工具栏和 `N`/`D` 快捷键。
 
 ## 三个 Demo 与动手实验
 
@@ -86,26 +85,26 @@ npm --prefix demo run lab:check -- labs/lab-01-honest-checks/starter/graders.yam
 
 ## GitHub Pages
 
-仓库中使用 GitHub Actions 发布 `docs/`。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。`main` 分支更新后，工作流会重新生成 `docs/index.html` 并部署，第 1 页的二维码指向 Pages 地址。
+由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再生成 `docs/index.html`（导航页）和 `docs/evals/`，本 deck 的地址是 `<Pages 地址>/evals/`，第 1 页的二维码指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
-`.gitignore` 已排除 `dist/`、生成的 `docs/index.html`、Demo 运行结果、`node_modules`、Python 缓存及本地 IDE 文件。
+`.gitignore` 已排除 `dist/`、Demo 运行结果、`node_modules`、Python 缓存及本地 IDE 文件。
 
 ## 修改内容
 
-- 幻灯片内容、主题和中文讲者备注位于 `presentation/src/build_pptx.py`；英文备注、中文幻灯片文字和工作台中文文本位于 `presentation/src/i18n.py`。
-- HTML 布局、工作台和交互位于 `presentation/src/build_html.py`。
+- 幻灯片内容和中文讲者备注位于 `presentation/src/build_pptx.py`（主题和 `code_panel()`、`shot()`、`callout()` 等辅助函数在 `packages/deckkit/_pptx_core.py`）；英文备注、中文幻灯片文字和工作台中文文本位于 `presentation/src/i18n.py`。
+- 工作台位于 `presentation/src/build_html.py`；HTML 布局、讲者工具和快捷键在 `packages/deckkit/_html_core.py`。
 - Demo 的评测、Skill、Agent 和 MCP 服务位于 `demo/`，步骤定义在 `demo/src/eval-demos.mjs`。修改 Demo 后运行 `npm --prefix demo run demo:record` 更新录制数据。
-- 不要手工修改 `docs/index.html` 或 `dist/`，它们都是构建产物。
+- 不要手工修改根目录 `docs/` 或 `dist/`，它们都是构建产物。
 
 ## 演示框架
 
-本仓库与 `auto-routing`、`mxc` 使用同一套 HTML/PPTX 基础框架：主题字体、文本与代码间距、页眉页脚、图片 cover/contain、讲者工具栏、备注浮层、快捷键和打印样式一致；幻灯片内容、逐项出现动画（第 7、21 页）和 Demo 工作台各自维护。三个仓库可以独立构建。
+幻灯片框架来自仓库根目录的 `packages/deckkit/`：`deck_pptx` 提供主题、`tb()`/`rect()`/`header()` 等辅助函数、版面检查和 PPTX 写入，`deck_html` 提供单文件 HTML、讲者工具栏、备注浮层、快捷键和打印样式。本 deck 只保留幻灯片内容、文案翻译、逐项出现动画的配置和 Demo 工作台。框架的通用测试在 `packages/deckkit/tests/`。
 
-HTML 与 PPTX 构建前都会检查元素边界、标题换行和文本框重叠。修改后运行：
+HTML 与 PPTX 构建前都会检查元素边界、标题换行和文本框重叠。修改后在仓库根目录运行：
 
 ```text
-python -m unittest discover -s presentation/tests
-python build.py --target presentation
+python build.py --target test
+python build.py --deck evals --target presentation
 ```
 
 ## 视觉系统

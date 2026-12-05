@@ -1,0 +1,79 @@
+# AIDLC learning kits
+
+一个仓库里放三套“AI Agent 开发”主题的学习资料。每套都有双语 PPTX、单文件 HTML 网页、可回放的 Demo 工作台，以及配套的 Demo 代码。三套资料共用一份幻灯片框架 `deckkit`，修改一次，所有 deck 都能用上。
+
+| Deck | 主题 | 目录 |
+|---|---|---|
+| Auto-routing LLMs | 如何为每个任务自动选择合适的模型，以 Microsoft Copilot 为例 | [decks/auto-routing](decks/auto-routing/README.md) |
+| Guardrails with Sandboxing | 用 Microsoft Execution Containers (MXC) 把 Agent 限制在安全范围内 | [decks/mxc](decks/mxc/README.md) |
+| Trust, but verify: evals for Copilot agents | 用 GitHub Copilot Evals 和 Vally 测试 Skill、自定义 Agent 和 MCP 工具 | [decks/evals](decks/evals/README.md) |
+
+## 目录结构
+
+```text
+AIDLC/
+├─ build.py                 # 统一构建：全部 deck、Pages 导航页和全部测试
+├─ requirements.txt         # Python 依赖（所有 deck 共用）
+├─ run.sh / run.bat         # 安装依赖并完整构建
+├─ packages/deckkit/        # 共用的幻灯片框架
+│  ├─ deck_pptx.py          #   install()：主题、tb()/rect()/header() 等辅助函数、版面检查、PPTX 写入
+│  ├─ deck_html.py          #   install()：单文件 HTML、讲者工具栏、备注浮层、快捷键、工作台外壳
+│  ├─ cli.py                #   每个 deck 的 build.py 都调用它
+│  └─ tests/                #   框架的通用测试
+├─ decks/<deck>/
+│  ├─ build.py              # 本 deck 的构建入口（几行配置）
+│  ├─ presentation/src/     # 幻灯片内容、文案翻译、Demo 工作台
+│  ├─ presentation/assets/  # 图片和 Demo 录制数据
+│  ├─ demo/                 # Demo 代码（各自独立的 npm 项目）
+│  └─ dist/                 # 本 deck 的 PPTX 和讲者版 HTML（构建产物）
+├─ docs/                    # GitHub Pages：导航页 + docs/<deck>/（构建产物）
+└─ .github/workflows/pages.yml
+```
+
+## 快速开始
+
+需要 Python 3.9+；运行 Demo 需要 Node.js（各 deck 的要求见其 README）。
+
+```text
+python -m pip install -r requirements.txt
+python build.py                                   # 全部 deck、全部内容
+python build.py --deck evals --target html        # 只构建一个 deck 的网页
+python build.py --target test                     # deckkit 和每个 deck 的测试
+```
+
+`--target` 可选 `all`、`presentation`（PPTX + HTML）、`pptx`、`html`、`demo`、`test`。也可以进入某个 deck 目录运行 `python build.py`，效果相同。
+
+产物位置：
+
+- PPTX：`decks/<deck>/dist/pptx/`（英文版和中文版）
+- 讲者版 HTML（含讲者备注和工作台快捷键）：`decks/<deck>/dist/html/index.html` 与 `index.zh.html`
+- GitHub Pages 公开版：`docs/index.html`（导航页）和 `docs/<deck>/`、`docs/<deck>/zh/`
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` 在每次推送到 `main` 时先运行全部测试，再生成 `docs/` 并部署；Pull Request 只运行测试和构建，不部署。每个 deck 的地址是 `<Pages 地址>/<deck>/`，第 1 页的二维码会自动指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+
+## 共用框架 deckkit
+
+每个 deck 的 `build_pptx.py` 只写幻灯片内容，开头这样接入框架：
+
+```python
+from deckkit import deck_pptx as kit
+
+kit.install(globals(), appear_groups={6: (5, range(2, 32, 5))})
+tb(s, x, y, cx, 'Title', size=29.5, bold=True)   # tb()、rect()、header()、note() 等直接可用
+```
+
+`build_html.py` 定义本 deck 的工作台（`LIVE_DEMO`、`STUDIO_JS`）和几项设置（标题、启动按钮、逐项出现的幻灯片），再调用 `deck_html.install(globals())`。需要的设置写在 `packages/deckkit/_html_core.py` 开头。
+
+框架代码会装进各 deck 自己的模块里，所以每个 deck 的幻灯片和备注互不影响，测试也可以直接替换某个 deck 的数据。evals 用到的 `code_panel()`、`shot()`、`chip()`、`callout()` 也在框架里，其他 deck 可以直接使用。
+
+目前 mxc 和 evals 的 PPTX 与 HTML 都使用 deckkit；auto-routing 的 PPTX 使用 deckkit，HTML 仍是它自己的版本（字体、样式和工作台不同）。迁移框架时，三个 deck 的 HTML 输出与迁移前逐字节一致，PPTX 的幻灯片、备注和动画也完全相同。
+
+## Demo
+
+每个 deck 的 `demo/` 是独立的 npm 项目，依赖和 Node.js 版本各不相同（例如 mxc 依赖带原生模块的 `@microsoft/mxc-sdk`，要求 Node.js 24.21+），所以没有合并成 npm workspace。`python build.py --target demo` 会依次在每个 deck 中安装依赖并做静态检查。
+
+## 历史记录
+
+auto-routing 和 mxc 原本是独立仓库（github.com/huangyingting/auto-routing、github.com/huangyingting/mxc），它们的提交历史都已通过 `git subtree` 保留在 `decks/auto-routing/` 和 `decks/mxc/` 下。
