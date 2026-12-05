@@ -1,0 +1,24 @@
+{
+  "name": "auto-routing-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node --check src/debug-log.mjs && node --check src/live-runners.mjs && node --check src/demo-cli.mjs && node --check src/web-demo-server.mjs && node --check src/record-web-demo.mjs",
+    "check": "npm run build",
+    "test": "npm run check && node --test test/debug-log.test.mjs && node src/demo-cli.mjs --demo all --replay",
+    "demo:fusion": "node src/demo-cli.mjs --demo fusion",
+    "demo:fusion:live": "node src/demo-cli.mjs --demo fusion --live",
+    "demo:foundry": "node src/demo-cli.mjs --demo foundry",
+    "demo:foundry:live": "node src/demo-cli.mjs --demo foundry --live",
+    "demo:decision": "node src/demo-cli.mjs --demo decision",
+    "demo:decision:live": "node src/demo-cli.mjs --demo decision --live",
+    "demo:all": "node src/demo-cli.mjs --demo all",
+    "demo:replay": "node src/demo-cli.mjs --demo all --replay",
+    "demo:web": "node src/web-demo-server.mjs",
+    "demo:record": "node src/record-web-demo.mjs"
+  }
+}
