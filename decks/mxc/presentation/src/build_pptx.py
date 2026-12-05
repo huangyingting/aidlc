@@ -735,7 +735,7 @@ pc_code='{\n  "containment": { "type": "process" },\n  "filesystem": {\n    "rea
 tb(s,M+240000,cy0+480000,cx_-440000,pc_code,size=10.8,color=CODE,font=MF,cy=2900000)
 rect(s,M+240000,cy0+3460000,cx_-480000,740000,fill=CARD,line=EDGE,lw=12700)
 tb(s,M+400000,cy0+3460000,cx_-800000,None,paras=[
-    {'text':'PS> npm --prefix demo run demo:process','sizePt':12,'bold':True,'color':INK,'spaceAfterPt':4},
+    {'text':'$ npm --prefix demo run demo:process','sizePt':12,'bold':True,'color':INK,'spaceAfterPt':4},
     {'text':'getPlatformSupport() → probe() → run()','sizePt':11.5,'color':CY},
 ],font=MF,cy=740000)
 rx=M+cx_+320000; rw=W-M-rx; ry0=1560000; rcard_h=1360000; rgap=160000
@@ -785,7 +785,7 @@ vm_code='{\n  "version": "1.1.0-alpha",\n  "containment": "hyperlight",\n  "hype
 tb(s,M+240000,cy0+540000,cx_-480000,vm_code,size=12.5,color=CODE,font=MF,cy=2780000)
 rect(s,M+240000,cy0+3460000,cx_-480000,740000,fill=CARD,line=EDGE,lw=12700)
 tb(s,M+400000,cy0+3460000,cx_-800000,None,paras=[
-    {'text':'PS> npm --prefix demo run demo:microvm','sizePt':12,'bold':True,'color':INK,'spaceAfterPt':4},
+    {'text':'$ npm --prefix demo run demo:microvm','sizePt':12,'bold':True,'color':INK,'spaceAfterPt':4},
     {'text':'Warm snapshot restore: ~90 ms · Unikraft 5.15','sizePt':11.5,'color':CY},
 ],font=MF,cy=740000)
 rx=M+cx_+320000; rw=W-M-rx; ry0=1560000; rcard_h=1360000; rgap=160000

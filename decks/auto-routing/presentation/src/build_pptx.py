@@ -626,7 +626,7 @@ d1_code=(
 )
 tb(s,M+220000,cy0+480000,cx_-440000,d1_code,size=11.1,color=CODE,font=MF,cy=2600000)
 card_box(s,M+220000,cy0+3260000,cx_-440000,960000,[
-    {'text':'PS> npm --prefix demo run demo:fusion:live','sizePt':11.5,'bold':True,'color':INK,'spaceAfterPt':7},
+    {'text':'$ npm --prefix demo run demo:fusion:live','sizePt':11.5,'bold':True,'color':INK,'spaceAfterPt':7},
     {'text':f'{DEMO_STEP_COUNTS["fusion"]} scenarios · {DEMO_CALL_COUNTS["fusion"]} real Copilot CLI calls','sizePt':10.6,'color':CY},
 ],fill=CARD,line=EDGE,lw=12700,pad_x=180000,pad_y=90000,font=MF)
 rx=M+cx_+320000; rw=W-M-rx
@@ -668,7 +668,7 @@ d2_code=(
 )
 tb(s,M+220000,cy0+480000,cx_-440000,d2_code,size=11.5,color=CODE,font=MF,cy=2640000)
 card_box(s,M+220000,cy0+3260000,cx_-440000,960000,[
-    {'text':'PS> npm --prefix demo run demo:foundry:live','sizePt':11.5,'bold':True,'color':INK,'spaceAfterPt':7},
+    {'text':'$ npm --prefix demo run demo:foundry:live','sizePt':11.5,'bold':True,'color':INK,'spaceAfterPt':7},
     {'text':f'4 steps · {DEMO_CALL_COUNTS["foundry"]} live Foundry requests (0 local mocks)','sizePt':11,'color':CY},
 ],fill=CARD,line=EDGE,lw=12700,pad_x=180000,pad_y=90000,font=MF)
 rx=M+cx_+320000; rw=W-M-rx
@@ -711,7 +711,7 @@ d3_code=(
 )
 tb(s,M+220000,cy0+620000,cx_-440000,d3_code,size=10.5,color=CODE,font=MF,cy=2320000)
 card_box(s,M+220000,cy0+3260000,cx_-440000,960000,[
-    {'text':'PS> npm --prefix demo run demo:decision:live','sizePt':11.5,'bold':True,'color':INK,'spaceAfterPt':7},
+    {'text':'$ npm --prefix demo run demo:decision:live','sizePt':11.5,'bold':True,'color':INK,'spaceAfterPt':7},
     {'text':f'4 scenarios · {DEMO_CALL_COUNTS["decision"]} live /v1/systemone requests + custom probe','sizePt':11,'color':CY},
 ],fill=CARD,line=EDGE,lw=12700,pad_x=180000,pad_y=90000,font=MF)
 rx=M+cx_+320000; rw=W-M-rx

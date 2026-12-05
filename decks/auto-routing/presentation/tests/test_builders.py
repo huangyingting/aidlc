@@ -125,7 +125,7 @@ class BuilderTests(unittest.TestCase):
 
         header = next(op for op in slide_ops if op_text(op).startswith('decision-controller.ts'))
         code = next(op for op in slide_ops if op_text(op).startswith('const photo = { type: "image"'))
-        command = next(op for op in slide_ops if op_text(op).startswith('PS> npm --prefix demo run demo:decision:live'))
+        command = next(op for op in slide_ops if op_text(op).startswith('$ npm --prefix demo run demo:decision:live'))
         self.assertGreaterEqual(code['y'] - (header['y'] + header['cy']), 150000)
         self.assertGreaterEqual(command['y'] - (code['y'] + code['cy']), 300000)
 
