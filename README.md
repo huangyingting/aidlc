@@ -84,6 +84,16 @@ tb(s, x, y, cx, 'Title', size=29.5, bold=True)   # tb()、rect()、header()、no
 
 每个 deck 的 `demo/` 是独立的 npm 项目，依赖和 Node.js 版本各不相同（例如 mxc 依赖带原生模块的 `@microsoft/mxc-sdk`，要求 Node.js 24.21+），所以没有合并成 npm workspace。`python build.py --target demo` 会依次在每个 deck 中安装依赖并做静态检查。
 
+## Copilot Skills
+
+`.github/skills/` 里有三个给 Copilot 用的 skill，把这个仓库里常做的事情写成了固定步骤：
+
+| Skill | 用途 |
+|---|---|
+| [deck-authoring](.github/skills/deck-authoring/SKILL.md) | 新建一套资料，或增改页面、讲者备注、中文文字、演示工作台和录制；附截图脚本，用来核对中英文页面 |
+| [hand-drawn-illustration](.github/skills/hand-drawn-illustration/SKILL.md) | 用 Azure OpenAI 图片模型生成统一画风的手绘插图（Azure CLI 登录 Entra ID，不用密钥），并放到幻灯片上 |
+| [zh-copy-review](.github/skills/zh-copy-review/SKILL.md) | 检查中文是否自然通顺；附脚本，一次列出某套资料的全部中文和可能的问题 |
+
 ## 历史记录
 
 auto-routing 和 mxc 原本是独立仓库（github.com/huangyingting/auto-routing、github.com/huangyingting/mxc），它们的提交历史都已通过 `git subtree` 保留在 `auto-routing/` 和 `mxc/` 下（`git log --follow` 或 `git log -- mxc/` 可以查看）。
