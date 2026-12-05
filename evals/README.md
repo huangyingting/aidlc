@@ -85,7 +85,7 @@ npm --prefix demo run lab:check -- labs/lab-01-honest-checks/starter/graders.yam
 
 ## GitHub Pages
 
-由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再把各 deck 的 `dist/pages/` 和导航页组装到根目录的 `dist/site/`，本 deck 的地址是 `<Pages 地址>/evals/`，第 1 页的二维码指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再把各 deck 的 `dist/pages/` 和导航页组装到根目录的 `dist/site/`，本 deck 的地址是 https://huangyingting.github.io/aidlc/evals/，第 1 页的二维码指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
 `.gitignore` 已排除 `dist/`、Demo 运行结果、`node_modules`、Python 缓存及本地 IDE 文件。
 

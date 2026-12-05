@@ -52,7 +52,7 @@ Session Container 解决的是独立 Windows 用户/Session 与状态隔离，�
 
 ## GitHub Pages
 
-由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再把各 deck 的 `dist/pages/` 和导航页组装到根目录的 `dist/site/`，本 deck 的地址是 `<Pages 地址>/mxc/`。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+由仓库根目录的 `.github/workflows/pages.yml` 统一发布：先运行全部测试，再把各 deck 的 `dist/pages/` 和导航页组装到根目录的 `dist/site/`，本 deck 的地址是 https://huangyingting.github.io/aidlc/mxc/。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
 HTML 为包含图片、样式、脚本与中文讲者备注的单文件。底部低干扰工具栏显示页码、`Notes` 与 `Studio`；按 `N` 或点击 `Notes` 展开/收起备注，翻页时备注同步更新，`Esc` 关闭备注，打开 Studio 时自动收起。备注与 PPTX 共用 `note()` 内容，打印时工具栏和备注均隐藏。
 

@@ -45,14 +45,14 @@ class BuilderTests(unittest.TestCase):
             self.assertEqual((nums[0]['x'], nums[0]['y']), (D.W - 940000, D.H - 430000))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            url = 'https://huangyingting.github.io/evals/'
+            url = 'https://huangyingting.github.io/aidlc/evals/'
             with patch.object(D, 'slides', {0: [], 1: []}), patch.object(D, 'notes', {}):
                 H.build(str(root / 'index.html'), str(root), 1600, pages_url=url)
                 D.build(str(root / 'deck.pptx'), str(root), pages_url=url)
             doc = (root / 'index.html').read_text(encoding='utf-8')
             self.assertEqual(doc.count('class="a pages-qr-card"'), 1)
-            self.assertIn('href="https://huangyingting.github.io/evals/"', doc)
-            self.assertIn('huangyingting.github.io/evals', doc)
+            self.assertIn('href="https://huangyingting.github.io/aidlc/evals/"', doc)
+            self.assertIn('huangyingting.github.io/aidlc/evals', doc)
             self.assertIn('<svg class="pages-qr-svg"', doc)
             self.assertIn('.pages-qr-svg{width:176px;height:176px;', doc)
             prs = Presentation(str(root / 'deck.pptx'))

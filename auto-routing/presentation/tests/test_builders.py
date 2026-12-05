@@ -308,14 +308,14 @@ class BuilderTests(unittest.TestCase):
             self.assertEqual((nums[0]['x'], nums[0]['y']), (D.W - 940000, D.H - 430000))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            url = 'https://huangyingting.github.io/auto-routing/'
+            url = 'https://huangyingting.github.io/aidlc/auto-routing/'
             with patch.object(D, 'slides', {0: [], 1: []}), patch.object(D, 'notes', {}):
                 H.build(str(root / 'index.html'), str(root), 1600, pages_url=url)
                 D.build(str(root / 'deck.pptx'), str(root), pages_url=url)
             doc = (root / 'index.html').read_text(encoding='utf-8')
             self.assertEqual(doc.count('class="a pages-qr-card"'), 1)
-            self.assertIn('href="https://huangyingting.github.io/auto-routing/"', doc)
-            self.assertIn('huangyingting.github.io/auto-routing', doc)
+            self.assertIn('href="https://huangyingting.github.io/aidlc/auto-routing/"', doc)
+            self.assertIn('huangyingting.github.io/aidlc/auto-routing', doc)
             self.assertIn('<svg class="pages-qr-svg"', doc)
             self.assertIn('.pages-qr-svg{width:176px;height:176px;', doc)
             prs = Presentation(str(root / 'deck.pptx'))
@@ -324,7 +324,7 @@ class BuilderTests(unittest.TestCase):
     def test_public_pages_build_omits_notes_studio_hud_but_keeps_demo_buttons(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            url = 'https://huangyingting.github.io/auto-routing/'
+            url = 'https://huangyingting.github.io/aidlc/auto-routing/'
             with patch.object(D, 'slides', {0: [], 20: []}), patch.object(D, 'notes', {0: 'secret note'}), patch.object(D, 'EN_NOTES', {0: 'secret note'}):
                 H.build(str(root / 'local.html'), str(root), 1600, pages_url=url, presenter_tools=True)
                 H.build(str(root / 'pages.html'), str(root), 1600, pages_url=url, presenter_tools=False)

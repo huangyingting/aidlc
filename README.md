@@ -52,7 +52,16 @@ python build.py --target test                     # deckkit 和每个 deck 的�
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` 在每次推送到 `main` 时先运行全部测试，再生成 `dist/site/` 并部署；Pull Request 只运行测试和构建，不部署。每个文件夹单独对应一个地址：`<Pages 地址>/<deck>/`（例如 `/evals/`），第 1 页的二维码会自动指向这个地址。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
+`.github/workflows/pages.yml` 在每次推送到 `main` 时先运行全部测试，再生成 `dist/site/` 并部署；Pull Request 只运行测试和构建，不部署。每个文件夹单独对应一个地址，第 1 页的二维码会自动指向它：
+
+| 页面 | 地址 |
+|---|---|
+| 导航页 | https://huangyingting.github.io/aidlc/ |
+| auto-routing | https://huangyingting.github.io/aidlc/auto-routing/ （中文：https://huangyingting.github.io/aidlc/auto-routing/zh/） |
+| mxc | https://huangyingting.github.io/aidlc/mxc/ （中文：https://huangyingting.github.io/aidlc/mxc/zh/） |
+| evals | https://huangyingting.github.io/aidlc/evals/ （中文：https://huangyingting.github.io/aidlc/evals/zh/） |
+
+地址按 git 远程仓库 `origin`（`github.com/huangyingting/aidlc`）推算；也可以用 `--pages-url` 或环境变量 `PAGES_URL` 指定。首次发布时，在仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
 
 ## 共用框架 deckkit
 
