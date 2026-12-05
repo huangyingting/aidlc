@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Generated GitHub Pages site (python build.py)
+/docs/*
+!/docs/.nojekyll
+
+# Original standalone folders while migrating
+/auto-routing/
+/mxc/
+/evals/
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
