@@ -12,6 +12,7 @@
 | `dist/html/` | 生成的独立单文件 HTML 网页（集成交互式 Auto-Routing Studio） |
 | `dist/pages/` | GitHub Pages 公开版（根目录的 `build.py` 会把它复制到 `dist/site/auto-routing/`）|
 | `demo/` | 命令行回放、本机 Live Bridge 服务与 Foundry / Decision-1.1 实时调用脚本 |
+| `router/` | 仿照 HyDRA 训练自己的路由器：用 Copilot SDK 收集四维能力需求标签、训练 ModernBERT、按模型配置选最便宜的合格模型（见 [router/README.md](router/README.md)） |
 
 ## 内容脉络（5 大模块 · 24 页）
 

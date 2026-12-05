@@ -1,0 +1,40 @@
+{"id": "seed-001", "prompt": "hi! what can you help me with?", "lang": "en", "category": "chit_chat"}
+{"id": "seed-002", "prompt": "How many bytes are in a megabyte?", "lang": "en", "category": "chit_chat"}
+{"id": "seed-003", "prompt": "谢谢，刚才那个办法管用了", "lang": "zh", "category": "chit_chat"}
+{"id": "seed-004", "prompt": "把“feature flag”翻译成中文怎么说比较自然？", "lang": "zh", "category": "chit_chat"}
+{"id": "seed-005", "prompt": "What's the difference between a process and a thread? Keep it short.", "lang": "en", "category": "explain"}
+{"id": "seed-006", "prompt": "Explain what `Promise.allSettled` does and when I'd use it instead of `Promise.all`.", "lang": "en", "category": "explain"}
+{"id": "seed-007", "prompt": "能用通俗的话解释一下什么是幂等性吗？为什么接口设计要考虑它？", "lang": "zh", "category": "explain"}
+{"id": "seed-008", "prompt": "Python 里的 GIL 到底限制了什么？多线程是不是就没用了？", "lang": "zh", "category": "explain"}
+{"id": "seed-009", "prompt": "We run a single Postgres instance at ~8k writes/s and it's hitting CPU limits. Compare read replicas, partitioning and moving hot tables to a separate cluster. What would you do first and why?", "lang": "en", "category": "design"}
+{"id": "seed-010", "prompt": "Design a rate limiter for a multi-region API gateway: 50k RPS peak, per-tenant limits, must tolerate a region outage. Discuss consistency trade-offs.", "lang": "en", "category": "design"}
+{"id": "seed-011", "prompt": "我们要把一个单体订单系统拆成微服务，订单、库存、支付三块之间怎么保证数据一致？对比一下 Saga 和两阶段提交，给个落地顺序。", "lang": "zh", "category": "design"}
+{"id": "seed-012", "prompt": "日志量每天 5 TB，查询主要是最近 7 天按 traceId 查。ES、ClickHouse、Loki 怎么选？说说成本和运维上的差别。", "lang": "zh", "category": "design"}
+{"id": "seed-013", "prompt": "Write a Python function that checks whether a string is a valid IPv4 address without using the ipaddress module.", "lang": "en", "category": "codegen_small"}
+{"id": "seed-014", "prompt": "Give me a regex that matches semantic versions like 1.2.3, 1.2.3-beta.1 and 1.2.3+build.5.", "lang": "en", "category": "codegen_small"}
+{"id": "seed-015", "prompt": "用 TypeScript 写一个 debounce 函数，要支持取消，并且类型要写对。", "lang": "zh", "category": "codegen_small"}
+{"id": "seed-016", "prompt": "写一条 SQL：查出每个部门工资最高的员工，如果并列都要列出来。表是 employees(id, name, dept_id, salary)。", "lang": "zh", "category": "codegen_small"}
+{"id": "seed-017", "prompt": "Implement an LRU cache in Go that is safe for concurrent use, supports per-entry TTL, and has unit tests covering eviction and expiry.", "lang": "en", "category": "codegen_large"}
+{"id": "seed-018", "prompt": "用 Rust 实现一个简单的 Raft 日志复制模块（不需要网络层），包括 leader 追加日志、follower 校验 prevLogIndex/prevLogTerm，并写测试。", "lang": "zh", "category": "codegen_large"}
+{"id": "seed-019", "prompt": "My Flask app throws this on startup:\n\nTraceback (most recent call last):\n  File \"app.py\", line 3, in <module>\n    from werkzeug.urls import url_quote\nImportError: cannot import name 'url_quote' from 'werkzeug.urls'\n\nWhat's wrong and how do I fix it?", "lang": "en", "category": "debug"}
+{"id": "seed-020", "prompt": "This React hook causes an infinite render loop. Why?\n\n```js\nfunction useUser(id) {\n  const [user, setUser] = useState(null);\n  useEffect(() => {\n    fetch(`/api/users/${id}`).then(r => r.json()).then(setUser);\n  }, [user]);\n  return user;\n}\n```", "lang": "en", "category": "debug"}
+{"id": "seed-021", "prompt": "Go 程序偶尔报 `fatal error: concurrent map writes`，代码里几个 goroutine 会往同一个 map 写统计数据。除了加锁还有什么更好的写法？", "lang": "zh", "category": "debug"}
+{"id": "seed-022", "prompt": "Java 服务上线后内存一直涨，Full GC 越来越频繁，堆转储里 `byte[]` 占了 70%，大部分来自 Netty 的 PooledByteBuf。可能是什么原因，怎么一步步排查？", "lang": "zh", "category": "debug"}
+{"id": "seed-023", "prompt": "How do I undo the last git commit but keep the changes staged?", "lang": "en", "category": "devops_tools"}
+{"id": "seed-024", "prompt": "Write a GitHub Actions workflow that runs pytest on Python 3.11 and 3.12, caches pip, and only deploys to Azure Container Apps from main.", "lang": "en", "category": "devops_tools"}
+{"id": "seed-025", "prompt": "K8s 里一个 Pod 一直 CrashLoopBackOff，我该用哪些 kubectl 命令一步步定位？", "lang": "zh", "category": "devops_tools"}
+{"id": "seed-026", "prompt": "用 az CLI 创建一个带托管身份的 Container App，并给它授予读取某个 Key Vault 机密的权限，把完整命令写出来。", "lang": "zh", "category": "devops_tools"}
+{"id": "seed-027", "prompt": "Find all TODO comments in a Python project, group them by file, and open one GitHub issue per file using the gh CLI. Show the commands and a script.", "lang": "en", "category": "agentic"}
+{"id": "seed-028", "prompt": "帮我写个脚本：每天凌晨检查几个服务的健康检查地址，失败的话自动收集最近 200 行日志并发到 Teams 频道。", "lang": "zh", "category": "agentic"}
+{"id": "seed-029", "prompt": "I have a pandas DataFrame of orders (customer_id, order_date, amount). How do I compute each customer's 30-day rolling spend and flag anyone whose spend doubled month over month?", "lang": "en", "category": "data_sql"}
+{"id": "seed-030", "prompt": "这条查询在 1 亿行的表上要跑 40 秒：SELECT * FROM events WHERE DATE(created_at) = '2026-11-01' AND user_id = 42; 怎么改写、该建什么索引？", "lang": "zh", "category": "data_sql"}
+{"id": "seed-031", "prompt": "Write a concise commit message for: switched the HTTP client from requests to httpx, added retries with exponential backoff, and removed the custom timeout wrapper.", "lang": "en", "category": "docs_writing"}
+{"id": "seed-032", "prompt": "帮我写一段 README 的“快速开始”，项目是一个命令行工具，用 pip 安装，主要命令是 `datasync push` 和 `datasync pull`。", "lang": "zh", "category": "docs_writing"}
+{"id": "seed-033", "prompt": "The tests in tests/test_billing.py started failing after my last change. Can you fix them?", "lang": "en", "category": "repo_edit", "needs_repo": true}
+{"id": "seed-034", "prompt": "Refactor our auth middleware to use the new token service and update every place that calls it.", "lang": "en", "category": "repo_edit", "needs_repo": true}
+{"id": "seed-035", "prompt": "这个仓库的 CI 为什么突然变慢了？帮我看看最近改了什么。", "lang": "zh", "category": "repo_edit", "needs_repo": true}
+{"id": "seed-036", "prompt": "把 src/api 下面所有接口的错误返回统一成我们的 ErrorResponse 格式。", "lang": "zh", "category": "repo_edit", "needs_repo": true}
+{"id": "seed-037", "prompt": "Is it safe to store JWTs in localStorage?", "lang": "en", "category": "explain"}
+{"id": "seed-038", "prompt": "bash one-liner to find the 10 largest files under the current directory", "lang": "en", "category": "codegen_small"}
+{"id": "seed-039", "prompt": "npm install fails with ERESOLVE unable to resolve dependency tree: peer react@\"^17\" from some-lib@2.1.0 but I'm on React 18. What are my options?", "lang": "en", "category": "debug"}
+{"id": "seed-040", "prompt": "Should our team use a monorepo or polyrepo for 12 services and 3 web apps? We have 25 engineers and use GitHub Actions.", "lang": "en", "category": "design"}

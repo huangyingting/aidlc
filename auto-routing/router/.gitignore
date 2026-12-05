@@ -1,0 +1,6 @@
+# Collected data, model responses and trained checkpoints stay local.
+data/
+runs/
+profiles.yaml
+prompts/generated.jsonl
+.copilot-sdk/

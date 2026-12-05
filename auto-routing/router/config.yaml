@@ -1,0 +1,23 @@
+# Models are Copilot model IDs (see `list_models()`, or data/models.json after a collect run).
+# Labels measure where `strong` beats `cheap`, so pick a clearly cheaper and a clearly stronger model.
+cheap: gpt-6-luna
+strong: gpt-6.2-sol
+# Use a judge that is neither generation model, to limit self-preference bias.
+judge: gpt-6.1-terra
+# Model that writes synthetic prompts (make_prompts.py).
+generator: gpt-6.1-terra
+
+# Optional: also answer every prompt with these models and judge them against `strong`, so
+# profiles.py can build capability profiles for a larger routing pool. Each adds 1 generation
+# and 2 judge calls per prompt.
+extra_models: []
+#  - mai-code-2-flash
+#  - gpt-5.6-luna
+
+# Prompts flagged needs_repo get this constant requirement on every dimension (paper: 0.8),
+# which biases them toward stronger models instead of judging context-free answers.
+repo_default: 0.8
+
+concurrency: 4      # prompts labelled in parallel (each runs 2 generations + 2 judge calls)
+timeout: 300        # seconds per model call
+base_directory: .copilot-sdk   # local SDK state for the empty-mode client (gitignored)
