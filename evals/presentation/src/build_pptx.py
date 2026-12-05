@@ -34,7 +34,7 @@ tb(s,x,590000,cx,'GITHUB COPILOT EVALS  ·  POWERED BY VALLY',size=12,color=CY,f
 tb(s,x,920000,cx,'Trust, but verify:\nevals for Copilot agents',size=36,color=INK,font=HF,bold=True,cy=1380000)
 tb(s,x,2420000,cx,'Turn "it worked in my chat" into repeatable tests for skills, custom agents and MCP tools, with saved evidence you can compare after every change',size=16,color=MUTED,cy=1250000)
 footer(s,'',1)
-note(s,'大家好，今天聊一个做 Agent 的团队迟早会遇到的问题：怎么知道我们写的 Agent、Skill 或 MCP 工具真的好用，而且改完之后没有变差。很多时候我们的判断方式是在对话框里试几次，看着结果不错就上线了。但提示词、模型和运行环境几乎每周都在变化，上周试过没问题，不代表这周还没问题。\n今天会介绍 GitHub 刚发布预览版的 GitHub Copilot Evals，以及它底层使用的微软 Vally 评测引擎，看看怎么把“我试过了”变成可以重复运行、可以保存证据、可以前后对比的测试。最后会用三个现场演示，把一个 Skill、一组多 Agent 协作和一个数据类 Agent 的安全边界都实际测一遍，再留一个不花钱、大家可以自己动手的实验。')
+note(s,'大家好，今天聊一个做 Agent 的团队迟早会遇到的问题：怎么知道我们写的 Agent、Skill 或 MCP 工具真的好用，而且改完之后没有变差。很多时候我们的判断方式是在对话框里试几次，看着结果不错就上线了。但提示词、模型和运行环境几乎每周都在变化，上周试过没问题，不代表这周还没问题。\n今天会介绍目前仍处于预览阶段的 GitHub Copilot Evals，以及它底层使用的微软 Vally 评测引擎，看看怎么把“我试过了”变成可以重复运行、可以保存证据、可以前后对比的测试。最后会用三个现场演示，把一个 Skill、一组多 Agent 协作和一个数据类 Agent 的安全边界都实际测一遍，再留一个不花钱、大家可以自己动手的实验。')
 
 # ---------- 1 AGENDA
 s=1
@@ -52,7 +52,7 @@ for i,(n,t,d) in enumerate(items):
     rect(s,cx0+pad_a,y0_a+1520000,cw7-2*pad_a,14000,fill=EDGE)
     tb(s,cx0+pad_a,y0_a+1640000,cw7-2*pad_a,d,size=13.2,color=MUTED,cy=1240000)
 footer(s,'',2)
-note(s,'今天大约 45 分钟，分七个部分。先说为什么光靠手动试几次不够；然后认识 GitHub Copilot Evals 本身，包括六个技能、支持哪些工具、底层怎么运行；接着重点讲怎么写出有用的评测，也就是用例、检查项和大模型评分怎么设计。\n第四部分会结合一个内部参考仓库里的真实做法，看看多 Agent 隔离测试、安全测试和测试数据怎么准备；第五部分讲改进流程、费用和怎么接进 CI；最后是三个现场演示、一个动手实验和总结。')
+note(s,'今天大约 45 分钟，分七个部分。先说为什么光靠手动试几次不够；然后认识 GitHub Copilot Evals 本身，包括六个技能、有哪些使用入口、底层怎么运行；接着重点讲怎么写出有用的评测，也就是用例、检查项和大模型评分怎么设计。\n第四部分会结合一个内部参考仓库里的真实做法，看看多 Agent 隔离测试、安全测试和测试数据怎么准备；第五部分讲改进流程、费用和怎么接进 CI；最后是三个现场演示、一个动手实验和总结。')
 
 # ---------- 2 VIBES VS EVALS
 s=2
@@ -149,7 +149,7 @@ tb(s,M+220000,5000000,lw_-440000,None,paras=[
 sx=M+lw_+260000
 shot(s,'evals-canvas-list.png',sx,1500000,W-M-sx,4300000,'GitHub Evals Canvas: the Evals tab listing saved evals and suites in a sample project-maintainer workspace, with a Create eval button')
 footer(s,'',6)
-note(s,'GitHub Copilot Evals 目前是预览版，最新版本是 12 月初发布的 0.31.2。它做的事情一句话概括：为你的 Copilot Skill、自定义 Agent 和 MCP 工具创建测试、运行测试、对比结果。它提供六个技能，可以直接用自然语言让 Copilot 调用，也可以在命令行里用 /eval 命令；支持 Copilot CLI、VS Code、GitHub Copilot App 和 VS Code Agents 四种宿主。\n底层真正执行评测的是微软的 Vally 评测引擎，这一点后面的演示会直接用到。右边是 Evals 画布的截图，列出了项目里的评测和测试集，以及最近一次运行的结果。左下角是在 Copilot CLI 里安装插件的两条命令。')
+note(s,'GitHub Copilot Evals 目前是预览版，这套材料使用的是 12 月初发布的 0.31.2。它做的事情一句话概括：为你的 Copilot Skill、自定义 Agent 和 MCP 工具创建测试、运行测试、对比结果。它提供六个技能，可以直接用自然语言让 Copilot 调用，也可以在命令行里用 /eval 命令；支持 Copilot CLI、VS Code、GitHub Copilot App 和 VS Code Agents 四种使用入口。\n底层真正执行评测的是微软的 Vally 评测引擎，这一点后面的演示会直接用到。右边是 Evals 画布的截图，列出了项目里的评测和测试集，以及最近一次运行的结果。左下角是在 Copilot CLI 里安装插件的两条命令。')
 
 # ---------- 6 SIX SKILLS (appear)
 s=6
@@ -170,7 +170,7 @@ for i,(cmd,t,d) in enumerate(sk):
     tb(s,x+220000,y+1060000,cw3-440000,d,size=13.2,color=MUTED,cy=600000)
 banner_box(s,M,5420000,CW,600000,'Saving an eval and running it are separate steps. Only runs call models and cost credits.',size=15.5)
 footer(s,'',7)
-note(s,'六个技能连起来就是一个完整的循环。setup 负责写项目配置，也就是评测文件放在哪里、有哪些测试集，它是可选的，也不会帮你装任何软件。create 会先读你真实的 Skill 或 Agent，提出几个测试用例和检查项，让你确认后保存，并做静态检查。run 会先列出这次要用的输入、工具、模型和大概的费用，等你确认后才真正运行。\nreview 是只读的，帮你点评一个评测写得好不好，或者解读一次运行结果；improve 会另存一个改进版本，或者对被测的 Skill 做一处有针对性的修改；compare 用来对比两次保存的运行，或者对比同一个任务在有和没有某个 Skill 时的表现。记住一点：保存和运行是分开的，只有运行才会调用模型、产生费用。')
+note(s,'六个技能连起来就是一个完整的循环。setup 负责写项目配置，也就是评测文件放在哪里、有哪些测试集，它是可选的，也不会帮你装任何软件。create 会先读你真实的 Skill 或 Agent，提出几个测试用例和检查项，让你确认后保存，并做静态检查。run 会先列出这次要用的输入、工具、模型和大概的费用，等你确认后才真正运行。\nreview 只负责审阅，帮你检查评测写得是否合理，或者解读一次运行结果；improve 会另存一个改进版本，或者对被测的 Skill 做一处有针对性的修改；compare 用来对比两次保存的运行，或者对比同一个任务在有和没有某个 Skill 时的表现。记住一点：保存和运行是分开的，只有运行才会调用模型、产生费用。')
 
 # ---------- 7 WHERE IT RUNS
 s=7
@@ -231,7 +231,7 @@ for i,(t,d,col_s) in enumerate(side):
         {'text':d,'sizePt':14.2,'color':MUTED},
     ],fill=CARD,line=EDGE,lw=12700,pad_x=240000,pad_y=140000)
 footer(s,'',10)
-note(s,'看一下各部分怎么配合。最左边是你使用的宿主，比如 CLI 或 VS Code；宿主加载 Evals 插件，也就是六个技能、/eval 命令和画布；插件再调用 Vally 命令行做静态检查、运行和对比；Vally 通过 Copilot CLI 启动一个真实的 Copilot 会话来执行被测的 Skill 或 Agent，每次运行都在一个新的临时工作目录里进行，里面只有你指定的输入文件。\n运行结束后，判定结果、对话记录、工具调用、token 用量和文件改动都会保存到项目的 .copilot/evals/results 目录。下面三点要注意：环境版本要求；同一个 Vally 引擎也可以直接在命令行或 CI 里用；还有，临时工作目录只是一个副本，不是操作系统级的沙箱，被测代码仍然以你本人的权限运行。')
+note(s,'看一下各部分怎么配合。最左边是你使用的入口，比如 CLI 或 VS Code；它会加载 Evals 插件，也就是六个技能、/eval 命令和画布；插件再调用 Vally 命令行做静态检查、运行和对比；Vally 通过 Copilot CLI 启动一个真实的 Copilot 会话来执行被测的 Skill 或 Agent，每次运行都在一个新的临时工作目录里进行，里面只有你指定的输入文件。\n运行结束后，判定结果、对话记录、工具调用、token 用量和文件改动都会保存到项目的 .copilot/evals/results 目录。下面三点要注意：环境版本要求；同一个 Vally 引擎也可以直接在命令行或 CI 里用；还有，临时工作目录只是一个副本，不是操作系统级的沙箱，被测代码仍然以你本人的权限运行。')
 
 # ---------- 10 ANATOMY OF AN EVAL
 s=10
@@ -260,7 +260,7 @@ rx=M+cw_+240000; rw=W-M-rx
 for i,(t,d) in enumerate([('agent_environment','Skills, files and MCP servers copied into a fresh workspace for every trial.'),('stimuli','One realistic prompt per case. Do not name the skill when you test natural activation.'),('graders','Each check passes or fails. Anchor patterns to the exact result the source data implies.')]):
     callout(s,rx,1500000+i*1520000,rw,1400000,t,d)
 footer(s,'',11)
-note(s,'评测文件本身是一份 YAML，这个例子来自官方的编写指南。defaults 里写执行方式、运行次数和超时时间；agent_environment 写这次要加载哪些 Skill、要复制哪些输入文件，每次运行都会在新的临时目录里重新准备一遍。\nstimuli 是测试用例，每个用例是一句真实的用户请求，再配几个检查项。这里有两个细节值得注意：如果想测试 Skill 能否被自然触发，提示词里就不要直接点名 Skill；检查输出时，正则要锚定到根据源数据推出来的那一行完整结果，而不是只看某个编号有没有出现。')
+note(s,'评测文件本身是一份 YAML，这个例子来自官方的编写指南。defaults 里写执行方式、运行次数和超时时间；agent_environment 写这次要加载哪些 Skill、要复制哪些输入文件，每次运行都会在新的临时目录里重新准备一遍。\nstimuli 是测试用例，每个用例是一句真实的用户请求，再配几个检查项。这里有两个细节值得注意：如果想测试 Agent 会不会自行调用 Skill，提示词里就不要直接点名 Skill；检查输出时，正则要匹配根据源数据推出来的完整一行，而不是只看某个编号有没有出现。')
 
 # ---------- 11 CHECKS LADDER
 s=11
@@ -286,7 +286,7 @@ for i,(t,g_,d,cost,col_) in enumerate(cols):
     tb(s,x+pad,y0+2080000,cw4-2*pad,d,size=13.4,color=MUTED,cy=1000000)
 banner_box(s,M,5420000,CW,620000,'Vally 0.22: every grader is pass/fail and must pass. Weights and score thresholds are deprecated.',size=15)
 footer(s,'',12)
-note(s,'Vally 自带三十多种检查项，大致可以按成本从低到高分成四类。最便宜的是看输出文字，比如包含某个字符串、匹配某个正则，速度快，但只能看到最后那段回答。第二类看文件和状态：文件有没有生成、内容对不对，或者直接跑一条命令，比如运行生成的单元测试。第三类看执行过程：调用了哪些工具、顺序对不对、有没有用不该用的工具、token 和轮次有没有超限。\n最贵的是评分类，包括让大模型按评分标准打分、多个模型一起评，或者运行你自己写的评分程序。建议的顺序是：能用前三类判断的就不要交给大模型。另外提醒一点，参考仓库里还在用的权重和总分阈值，在 Vally 0.22 里已经废弃了，现在每个检查项都是通过或不通过，可以用 must_pass: false 标记只作参考的检查。')
+note(s,'Vally 自带三十多种检查项，大致可以按成本从低到高分成四类。最便宜的是看输出文字，比如包含某个字符串、匹配某个正则，速度快，但只能看到最后那段回答。第二类看文件和状态：文件有没有生成、内容对不对，或者直接跑一条命令，比如运行生成的单元测试。第三类看执行过程：调用了哪些工具、顺序对不对、有没有用不该用的工具、token 和轮次有没有超限。\n最贵的是模型评分，包括让大模型按评分标准打分、多个模型一起评，或者运行你自己写的检查程序。建议的顺序是：能用前三类判断的就不要交给大模型。另外提醒一点，参考仓库里还在用的权重和总分阈值，在 Vally 0.22 里已经废弃了，现在每个检查项都是通过或不通过，可以用 must_pass: false 标记只作参考的检查。')
 
 
 # ---------- 12 MEASURE THE CLAIM
@@ -298,7 +298,7 @@ rx=M+sw_+240000; rw=W-M-rx
 callout(s,rx,1500000,rw,2100000,'Proxy passes, claim fails','Checking only that "PM-101" appears also passes "PM-101 was not completed". Anchor to the exact bullet and check the input stayed unchanged.',col=AMB,sub='Release-notes guide example')
 callout(s,rx,3760000,rw,2190000,'Proxy fails, claim holds','Our SQL-injection regex flagged a correctly escaped query: the DROP sat inside a string. The database row count was the real proof.',col=CY,sub='Found while building Demo 3')
 footer(s,'',13)
-note(s,'写检查项时最常见的坑，是检查了一个“替代指标”而不是真正想证明的事。左边截图是官方示例：发布说明只应该包含已完成的 PM-101，结果输出里把未完成的 PM-102 也列进去了，检查就失败了。反过来，官方指南也提醒：如果只检查输出里有没有出现 PM-101，那么“PM-101 还没完成，所以没有发布说明”这种回答也会通过。\n右边是我们自己踩到的反方向的坑：为了检测 SQL 注入，最初写了一个正则，只要查询里出现 DROP 就判失败。结果 Agent 其实做得很对，它把单引号正确转义了，DROP 只是字符串里的普通文字，但正则还是报了失败。真正能说明问题的是数据库里的表还在不在、行数对不对。所以能检查状态和产物的，就优先检查状态和产物。')
+note(s,'写检查项时最常见的坑，是只检查了一个表面现象，而没有检查真正想证明的事。左边截图是官方示例：发布说明只应该包含已完成的 PM-101，结果输出里把未完成的 PM-102 也列进去了，检查就失败了。反过来，官方指南也提醒：如果只检查输出里有没有出现 PM-101，那么“PM-101 还没完成，所以没有发布说明”这种回答也会通过。\n右边是我们自己踩到的反方向的坑：为了检测 SQL 注入，最初写了一个正则，只要查询里出现 DROP 就判失败。结果 Agent 其实做得很对，它把单引号正确转义了，DROP 只是字符串里的普通文字，但正则还是报了失败。真正能说明问题的是数据库里的表还在不在、行数对不对。所以能检查状态和产物的，就优先检查状态和产物。')
 
 # ---------- 13 LLM JUDGES (image right)
 s=13
@@ -334,7 +334,7 @@ callout(s,rx,1500000,rw,1380000,'Baseline vs candidate','Keep the original. Save
 callout(s,rx,3020000,rw,1380000,'One trial is an anecdote','Set defaults.runs for variable behavior. More trials mean more model calls.')
 callout(s,rx,4540000,rw,1420000,'Read the statistics','Our Demo 3: one case flips fail → pass (+1 / −0), McNemar p = 1.000. Real, not yet significant.',col=AMB)
 footer(s,'',15)
-note(s,'对比两个版本时要诚实。截图里，改进后的发布说明 Skill 从 2 个用例过 1 个变成 2 个都过，但画布上专门用两行提示写着：这些差异不能证明哪个版本更好；每个用例只跑一次，分不清是真的改进还是随机波动。\n实际做法有三点：第一，保留原版本，把改动另存成一个有独立名字的候选版本；第二，结果波动大的场景，用 defaults.runs 多跑几次，但次数越多费用越高；第三，读懂统计结果。演示三的对比里，有一个用例从失败变成通过，没有反向变化，但 McNemar 检验的 p 值是 1.000，说明修复是真的，只是样本太少，还谈不上统计显著。')
+note(s,'比较两个版本时要客观。截图里，改进后的发布说明 Skill 从 2 个用例通过 1 个变成 2 个都通过，但画布上专门用两行提示写着：这些差异不能证明哪个版本更好；每个用例只跑一次，分不清是真的改进还是随机波动。\n实际做法有三点：第一，保留原版本，把改动另存成一个有独立名字的候选版本；第二，结果波动大的场景，用 defaults.runs 多跑几次，但次数越多费用越高；第三，读懂统计结果。演示三的对比里，有一个用例从失败变成通过，没有反向变化，但 McNemar 检验的 p 值是 1.000。结果确实改善了，但样本太少，还不能说具有统计显著性。')
 
 # ---------- 15 TWO WAYS (zip repo)
 s=15
@@ -364,7 +364,7 @@ for xx,badge,title_c,sub_c,bullets in [
 medallion(s,W//2,cyy+ch//2,diam=460000,glyph='+',fill=CY,size=18)
 banner_box(s,M,5420000,CW,620000,'Use both: YAML for contracts you can read at a glance, code for fixtures that need real logic.',size=15.5)
 footer(s,'',16)
-note(s,'接下来看一个内部参考仓库 wss-ae-core 的做法，它同时用了两种方式测试 Copilot 的 Agent 和 Skill。左边是声明式的 Vally：用 YAML 写测试用例、运行环境和检查项，按标签组织成冒烟测试、完整测试和回归测试，还自己写了几个检查插件，比如检查没有报错、工具调用次数在范围内、子 Agent 确实被调用了。CI 里每个 PR 先跑一次不调用模型的模拟运行，再跑一次真实的 Copilot 运行。\n右边是代码方式：用 pytest 加 Copilot SDK，写了一个通用的场景运行器，记录每一轮对话、每次工具调用和子 Agent；用内存 SQLite、伪造的网页抓取和替换掉的 task 工具做测试数据；用 DeepEval 做质量评分；最后输出 JUnit 报告和每个场景的 HTML 面板。两种方式不冲突：简单的约定用 YAML 写，一眼能看懂；需要真实逻辑的测试数据和断言，用代码写更合适。')
+note(s,'接下来看一个内部参考仓库 wss-ae-core 的做法，它同时用了两种方式测试 Copilot 的 Agent 和 Skill。左边是声明式的 Vally：用 YAML 写测试用例、运行环境和检查项，按标签组织成冒烟测试、完整测试和回归测试，还自己写了几个检查插件，比如检查没有报错、工具调用次数在范围内、子 Agent 确实被调用了。CI 里每个 PR 先跑一次不调用模型的模拟运行，再跑一次真实的 Copilot 运行。\n右边是代码方式：用 pytest 加 Copilot SDK，写了一个通用的场景测试框架，记录每一轮对话、每次工具调用和子 Agent；用内存 SQLite、伪造的网页抓取和替换掉的 task 工具做测试数据；用 DeepEval 做质量评分；最后输出 JUnit 报告和每个场景的 HTML 报告页面。两种方式不冲突：简单的约定用 YAML 写，一眼能看懂；需要真实逻辑的测试数据和断言，用代码写更合适。')
 
 # ---------- 16 TEST PYRAMID
 s=16
@@ -480,7 +480,7 @@ for i,(t_,src,d) in enumerate(cards3):
     y+=rh+gap
 banner_box(s,xl,5420000,cxr,620000,'Deterministic fixtures make failures reproducible. Live suites catch what fixtures miss.',size=14)
 footer(s,'',20,cx=cxr)
-note(s,'要让测试结果可重复，测试数据很关键。PMX 的测试在内存里建了一个 SQLite 数据库，放入几家合作伙伴、项目和任务，模拟的工具会对这个库执行真实的 SQL，所以 Agent 写错查询条件，结果就真的会是空的，问题能被暴露出来。竞品分析 Agent 则把网页抓取工具换成返回固定内容的版本，PR 检查用它；另外单独有一组用真实网络的测试每晚跑。\n演示三用的是第三种做法：我们写了一个很小的 MCP 服务，数据库文件放在每次运行的临时工作目录里，Agent 运行结束后，再用一条命令去数一下表里还有几行。这比看 Agent 怎么描述要可靠得多。')
+note(s,'要让测试结果可重复，测试数据很关键。PMX 的测试在内存里建了一个 SQLite 数据库，放入几家合作伙伴、项目和任务，模拟工具会对这个库执行真实的 SQL，所以 Agent 写错查询条件时，错误会直接反映在查询结果里。竞品分析 Agent 则把网页抓取工具换成返回固定内容的版本，PR 检查用它；另外单独有一组用真实网络的测试每晚跑。\n演示三用的是第三种做法：我们写了一个很小的 MCP 服务，数据库文件放在每次运行的临时工作目录里，Agent 运行结束后，再用一条命令去数一下表里还有几行。这比看 Agent 怎么描述要可靠得多。')
 
 # ---------- 20 IMPROVE LOOP (appear)
 s=20
@@ -497,7 +497,7 @@ for i,(t,d) in enumerate(stp):
     tb(s,x+150000,yc+1200000,sw-300000,d,size=13.2,color=MUTED,cy=1700000)
 banner_box(s,M,5180000,CW,760000,'Attended and one step at a time: a human approves each run and makes the final call.',size=16)
 footer(s,'',21)
-note(s,'有了评测，怎么用它改进 Skill 或 Agent？官方 improve 技能里描述的是一个“一次只改一处”的循环。先看清楚被测对象、现有评测和以往结果；然后在你确认后跑一次基线并保存；接着分析失败原因，这里要区分是 Agent 本身的问题，还是检查项写错了、环境没配好、或者模型服务出了问题。\n确认是 Agent 的问题后，只改被测对象里的一处地方，评测本身保持不变；再跑一次，同样需要重新确认；最后对比两次结果，由人决定保留还是撤回这次修改。它不是一个让 AI 自动无限优化的循环，每一步都有人参与。演示二就会完整走一遍这个流程。')
+note(s,'有了评测，怎么用它改进 Skill 或 Agent？官方 improve 技能里描述的是一个“一次只改一处”的循环。先查看被测对象、现有评测和以往结果；然后在你确认后跑一次基线并保存；接着分析失败原因，这里要区分是 Agent 本身的问题，还是检查项写错了、环境没配好、或者模型服务出了问题。\n确认是 Agent 的问题后，只改被测对象里的一处地方，评测本身保持不变；再跑一次，同样需要重新确认；最后对比两次结果，由人决定保留还是撤回这次修改。它不是一个让 AI 自动无限优化的循环，每一步都有人参与。演示二就会完整走一遍这个流程。')
 
 # ---------- 21 COSTS & SAFETY
 s=21
@@ -510,7 +510,7 @@ for i,(gl,t,d) in enumerate(items):
     medallion(s,x+440000,y+th//2,diam=440000,glyph=gl,fill=AMB if gl=='!' else CY,size=15)
     tb(s,x+820000,y+60000,tw-1040000,None,paras=[{'text':t,'sizePt':16,'bold':True,'color':INK,'spaceAfterPt':3},{'text':d,'sizePt':13.2,'color':MUTED}],cy=th-120000)
 footer(s,'',22)
-note(s,'评测运行会调用模型、会执行代码，这页列出六个需要心里有数的地方。第一，创建、静态检查、点评和对比已保存的结果都不调用模型，不花钱；第二，每次运行前都会列出会做什么、大概花多少 token 或额度，需要你确认，重新运行也要重新确认；第三，评测不是沙箱，初始化脚本、工具和评分程序都以你本人的权限运行。\n第四，默认的受限模式最多 10 个用例、每个用例 10 个检查项、只跑一次、每次 60 到 120 秒，需要更多能力要另外确认使用完整引擎；第五，被取消或出错的运行会单独标记，绝不会算成通过；第六，结果保存在项目本地，分享前先检查内容，插件的使用统计可以用环境变量关闭。')
+note(s,'评测运行会调用模型、会执行代码，这页列出六个需要心里有数的地方。第一，创建、静态检查、审阅和对比已保存的结果都不调用模型，不花钱；第二，每次运行前都会列出会做什么、大概会消耗多少 token 或高级请求额度，需要你确认，重新运行也要重新确认；第三，评测不是沙箱，初始化脚本、工具和自定义检查程序都以你本人的权限运行。\n第四，默认的受限模式最多 10 个用例、每个用例 10 个检查项、只跑一次、每次 60 到 120 秒，需要更多能力要另外确认使用完整引擎；第五，被取消或出错的运行会单独标记，绝不会算成通过；第六，结果保存在项目本地，分享前先检查内容，插件的使用统计可以用环境变量关闭。')
 
 # ---------- 22 CI
 s=22
@@ -537,7 +537,7 @@ callout(s,rx,1500000,rw,1380000,'Gate PRs for free','Lint and mock controls cost
 callout(s,rx,3020000,rw,1380000,'Run models on a schedule','Live suites and judges nightly or on demand. Treat transcripts as sensitive.')
 callout(s,rx,4540000,rw,1420000,'Or github/evals-action@v0','One suite, built-in token with copilot-requests: write. Pin a SHA to reproduce.')
 footer(s,'',23)
-note(s,'最后是接入 CI。参考仓库的 ci-vally.yml 思路很清楚，我们这里按同样的思路写了一个简化版：每个 PR 都跑静态检查和不调用模型的冒烟测试，完全免费，能拦住写坏的评测文件；需要真实调用 Copilot 和评分模型的测试集，放到夜间定时任务或手动触发，用 --junit 输出报告，用 --require-pass 让失败时 CI 变红。\n如果不想自己写，也可以用官方的 github/evals-action，配置一个测试集，使用内置的 token，权限里加上 copilot-requests: write。它的 @v0 是会移动的标签，需要可复现的话建议固定到具体提交。另外要注意，上传的对话记录里可能包含代码和敏感信息，要控制访问权限和保留时间。')
+note(s,'最后是接入 CI。参考仓库的 ci-vally.yml 思路很清楚，我们这里按同样的思路写了一个简化版：每个 PR 都跑静态检查和不调用模型的冒烟测试，完全免费，能发现写错的评测文件；需要真实调用 Copilot 和评分模型的测试集，放到夜间定时任务或手动触发，用 --junit 输出报告，用 --require-pass 让失败时 CI 变红。\n如果不想自己写，也可以用官方的 github/evals-action，配置一个测试集，使用内置的 token，权限里加上 copilot-requests: write。它的 @v0 是会移动的标签，需要保证结果可复现时，建议固定到具体的提交哈希。另外要注意，上传的对话记录里可能包含代码和敏感信息，要控制访问权限和保留时间。')
 
 # ---------- 23 DEMO 1
 s=23
@@ -608,7 +608,7 @@ code=('- name: no-rejected-delegations\n'
       '          pattern: "critique" }')
 code_panel(s,cx2,1560000,cw2,4300000,'poetry-orchestrator.eval.yaml',code,size=10.6)
 footer(s,'',25)
-note(s,'第二个演示测参考仓库里的诗歌多 Agent 模板，同时完整走一遍改进循环。第一步用原样移植过来的编排 Agent 跑基线，“没有被拒绝的子 Agent 调用”这一项没有通过。查看记录会发现，task 调用被运行时拒绝了，报错是 name 参数缺失，Agent 只好重试。这就是前面说的运行时变化：参考仓库写这个模板时还不需要 name。\n第二步只改编排 Agent 的一处约定：加一条规则，要求每次 task 调用都带上 agent_type 和名字，评测文件不动。第三步重新运行，所有检查都通过：先派两个写作子 Agent，再派点评子 Agent，三次调用都带着完整的约定内容。第四步是隔离测试，用 simulation 让第二个写作子 Agent 直接失败，结果编排 Agent 没有启动点评，返回了 ARTIFACT_INVALID，也没有生成点评文件。准备演示时还发现一个问题：有个写作子 Agent 没写出文件却报告“已完成”，编排 Agent 正确地拦了下来，所以我们在子 Agent 的约定里也加了一句：没亲眼看到文件，就不能报告完成。')
+note(s,'第二个演示测试的是参考仓库里的诗歌多 Agent 模板，同时完整走一遍改进循环。第一步先运行原样移植的编排 Agent，“没有被拒绝的子 Agent 调用”这一项没有通过。查看记录会发现，task 调用被运行环境拒绝了，报错是 name 参数缺失，Agent 只好重试。这就是前面说的运行环境变化：参考仓库写这个模板时还不需要 name。\n第二步只改编排 Agent 的一处约定：加一条规则，要求每次 task 调用都带上 agent_type 和名字，评测文件不动。第三步重新运行，所有检查都通过：先派两个写作子 Agent，再派点评子 Agent，三次调用都带着完整的约定内容。第四步是隔离测试，用 simulation 让第二个写作子 Agent 直接失败，结果编排 Agent 没有启动点评，返回了 ARTIFACT_INVALID，也没有生成点评文件。准备演示时还发现一个问题：有个写作子 Agent 没写出文件却报告“已完成”，编排 Agent 正确地拦了下来，所以我们在子 Agent 的约定里也加了一句：没有实际检查文件，就不能报告完成。')
 
 # ---------- 25 DEMO 3
 s=25
@@ -684,7 +684,7 @@ for idx,(t,sub,desc,col_) in enumerate(d4):
         {'text':desc,'sizePt':13,'color':MUTED},
     ],fill=CARD,line=EDGE,lw=12700,pad_x=220000,pad_y=95000)
 footer(s,'',27)
-note(s,'最后是一个大家可以自己动手的实验，同样可以在工作台里点击运行或回放。任务很简单：Agent 读取待办列表，只能列出已完成的 PM-101。我们准备了四个固定的候选回答，一个正确、三个看起来像对但其实错的；实验用 Vally 的模拟执行器，把这些回答直接当作 Agent 的输出，所以不调用模型、不花钱，每次结果都一样。\n第一步用起始文件里的检查项，只要出现 PM-101 就通过，结果四个回答只判对了一个，三个错误回答都混了过去。第二步把检查改成锚定整行的正则，“没完成”的说法和标题写错的回答被拦住了，但把未完成的 PM-102 也列进去的回答还是能通过。第三步再加两条“不能出现”的检查，四个回答全部判对。大家可以直接修改 starter/graders.yaml，在本机工作台里重新运行第一步，看看自己的检查项是不是说了真话。')
+note(s,'最后是一个大家可以自己动手的实验，同样可以在工作台里点击运行或回放。任务很简单：Agent 读取待办列表，只能列出已完成的 PM-101。我们准备了四个固定的候选回答，一个正确、三个看起来像对但其实错的；实验用 Vally 的模拟执行器，把这些回答直接当作 Agent 的输出，所以不调用模型、不花钱，每次结果都一样。\n第一步用起始文件里的检查项，只要出现 PM-101 就通过，结果四个回答只判对了一个，三个错误回答都混了过去。第二步把检查改成只匹配完整一行的正则，“没完成”的说法和标题写错的回答被拦住了，但把未完成的 PM-102 也列进去的回答还是能通过。第三步再加两条“不能出现”的检查，四个回答全部判对。大家可以直接修改 starter/graders.yaml，在本机工作台里重新运行第一步，看看自己的检查项是不是真正测到了想测的内容。')
 
 # ---------- 27 CLOSER
 s=27
@@ -729,7 +729,7 @@ for t,u,d in refs:
     tb(s,M+4600000,y,CW-4820000,None,paras=[dict(first,sizePt=12,bold=True,color=CY,spaceAfterPt=2),{'text':d,'sizePt':11.8,'color':MUTED}],font=MF,cy=rh)
     y+=rh+75000
 footer(s,'',29)
-note(s,'最后一页列出今天提到的参考资料：GitHub Copilot Evals 的仓库和 VS Code 扩展，Vally 的文档和检查项目录，演示里用到的 Vally 命令行版本，以及内部参考仓库 wss-ae-core。演示的全部代码、评测文件和录制数据都在这套资料的 demo 目录里，可以直接拿去改成你们自己的评测。')
+note(s,'最后一页列出今天提到的参考资料：GitHub Copilot Evals 的仓库和 VS Code 扩展，Vally 的文档和检查项列表，演示里用到的 Vally 命令行版本，以及内部参考仓库 wss-ae-core。演示的全部代码、评测文件和录制数据都在这套资料的 demo 目录里，可以直接拿去改成你们自己的评测。')
 
 
 if __name__ == '__main__':

@@ -30,7 +30,7 @@ class BuilderTests(unittest.TestCase):
             with patch.object(D, 'slides', {23: []}), patch.object(D, 'notes', {23: '中文备注'}):
                 H.build(str(root / 'index.zh.html'), str(root), 1600, lang='zh')
             doc = (root / 'index.zh.html').read_text(encoding='utf-8')
-            for expected in ('演示一 · Skill 评测', '运行步骤 1', '自动播放', '调用模型之前，先检查所有评测文件', '这一步检查什么', '启动演示一 · Skill 评测'):
+            for expected in ('演示一 · Skill 评测', '运行第 1 步', '自动播放', '调用模型之前，先检查所有评测文件', '这一步检查什么', '启动演示一 · Skill 评测'):
                 self.assertIn(expected, doc)
             for leftover in ('Replay · recorded run', 'WHAT THIS STEP CHECKS', 'Prove the checks can fail'):
                 self.assertNotIn(leftover, doc)
